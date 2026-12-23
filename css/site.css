@@ -1,0 +1,53 @@
+@font-face{font-family:"Thmanyah Sans";font-weight:400;font-display:swap;src:url(../assets/fonts/thmanyah-sans-Regular.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah Sans";font-weight:500;font-display:swap;src:url(../assets/fonts/thmanyah-sans-Medium.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah Sans";font-weight:700;font-display:swap;src:url(../assets/fonts/thmanyah-sans-Bold.woff2) format("woff2")}
+body{margin:0;background:#F6F8F7}
+a{color:#271A34;text-decoration:none}a:hover{color:#3A354C}
+a:focus-visible{outline:3px solid #8DC2B8;outline-offset:3px}
+.onDark a{color:#F6F8F7}.onDark a:hover{color:#A7D0CA}
+.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+a.cell{transition:transform .2s}a.cell:hover{transform:translateY(-4px)}
+.wrap{padding-inline:clamp(20px,5vw,72px)}
+.in{max-width:1200px;margin:0 auto}
+.gap{padding-block:clamp(72px,9vw,120px)}
+.stack{display:flex;flex-direction:column;gap:clamp(36px,4.4vw,60px)}
+input,select,textarea{font:inherit;color:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #271A34;outline-offset:2px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.serif{font-family:"Thmanyah Sans",sans-serif;font-weight:700}
+.h2{margin:0;font-size:clamp(28px,3.4vw,46px);line-height:1.35;text-align:center}
+.sub{margin:12px auto 0;font-size:clamp(16px,1.35vw,19px);color:#3A354C;text-align:center;max-width:600px}
+.h3{margin:0;font-size:clamp(20px,1.7vw,23px);font-weight:700;line-height:1.5}
+.txt{margin:0;font-size:16.5px;color:#3A354C}
+.card{box-sizing:border-box;border-radius:24px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s7{grid-column:span 7}.s5{grid-column:span 5}
+.cell{min-height:280px}
+.srow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;gap:clamp(24px,3.4vw,56px);align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
+.split7{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ctas a{text-align:center}
+.pill{display:inline-block;background:#FFFFFF;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500}
+.nav a{padding:10px 2px;border-bottom:2px solid transparent}
+.nav a[aria-current]{border-bottom-color:#8DC2B8;font-weight:700}
+.hbar{position:relative;z-index:30}
+.mnav{display:none}
+.mnav summary{width:48px;height:48px;border-radius:999px;background:#F0F2F1;display:flex;align-items:center;justify-content:center}
+.mnav .panel{position:absolute;inset-inline:0;top:calc(100% + 10px);background:#FFFFFF;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 24px 48px rgba(20,12,30,.28)}
+.mnav .panel a{padding:14px 18px;border-radius:14px;font-size:18px;font-weight:500}
+.mnav .panel a[aria-current]{background:#F0F2F1;font-weight:700}
+.foot a{display:inline-block;padding:8px 0}
+.mbar{display:none}
+@media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow{grid-template-columns:minmax(0,1fr)}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+.nav,.hcta{display:none!important}.mnav{display:block}
+.mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
+.root:has(form :focus) .mbar{display:none}
+.foot{padding-bottom:104px!important}}
+@media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.btn,a.cell{transition:none}}
