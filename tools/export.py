@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Builds the static site (index.html, services.html, about.html, request.html, css/site.css)
 from the shared parts in gen.py.  Run:  python3 tools/export.py"""
-import os, re, sys
+import hashlib, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
 
@@ -26,6 +26,16 @@ css = swap(gen.CSS.strip() + '\n', '../')
 with open(os.path.join(ROOT, 'css', 'site.css'), 'w', encoding='utf-8') as f:
     f.write(css)
 
+# version tags, so browsers never mix an old stylesheet or script with a new page
+def ver(path):
+    with open(os.path.join(ROOT, path), 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+css = re.sub(r'url\(\.\./(assets/(?!fonts)[^)]+)\)', lambda m: 'url(../%s?v=%s)' % (m.group(1), ver(m.group(1))), css)
+with open(os.path.join(ROOT, 'css', 'site.css'), 'w', encoding='utf-8') as f:
+    f.write(css)
+
 for src, title, fn in gen.PAGES:
     body = swap(fn())
     for a, b in NAMES.items():
@@ -36,17 +46,17 @@ for src, title, fn in gen.PAGES:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=%s">
 </head>
 <body>
 <div class="root" dir="rtl" style="font-family: 'Thmanyah Sans', system-ui, sans-serif; color: #271A34; background: #F6F8F7; line-height: 1.75">
 
 %s
 </div>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=%s"></script>
 </body>
 </html>
-''' % (title, body)
+''' % (title, ver('css/site.css'), body, ver('js/site.js'))
     assert '/_blob/' not in html and '.dc.html' not in html
     with open(os.path.join(ROOT, NAMES[src]), 'w', encoding='utf-8') as f:
         f.write(html)

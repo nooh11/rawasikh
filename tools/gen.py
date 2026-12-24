@@ -8,7 +8,6 @@ LOGO = '/_blob/77c06de5c83f44086a653978dd0e9367'
 LOGO_W = '/_blob/f56654bd62b4f2e931846d3fd7a05251'
 GRAD = 'linear-gradient(120deg, #271A34 0%, #332B45 35%, #4F747A 70%, #8DC2B8 104%)'
 GRAD2 = 'linear-gradient(235deg, #271A34 0%, #302840 45%, #47606B 85%, #6FA39C 120%)'
-GLASS = 'assets/glass.webp'
 LIC = 'ترخيص الهيئة السعودية للمقيّمين المعتمدين رقم [رقم الترخيص]'
 CR = 'سجل تجاري رقم [رقم السجل]'
 
@@ -21,7 +20,7 @@ body{margin:0;background:#F6F8F7}
 a{color:#271A34;text-decoration:none}a:hover{color:#3A354C}
 a:focus-visible{outline:3px solid #8DC2B8;outline-offset:3px}
 .onDark a{color:#F6F8F7}.onDark a:hover{color:#A7D0CA}
-.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.btn{transition:filter .2s}.btn:hover{filter:brightness(1.08)}
 a.cell{transition:transform .2s}a.cell:hover{transform:translateY(-4px)}
 .wrap{padding-inline:clamp(20px,5vw,72px)}
 .in{max-width:1200px;margin:0 auto}
@@ -60,23 +59,17 @@ details[open] .pm{transform:rotate(45deg)}
 .mnav .panel a{color:#271A34;padding:14px 18px;border-radius:14px;font-size:18px;font-weight:500}
 .mnav .panel a[aria-current]{background:#F0F2F1;font-weight:700}
 .foot a{display:inline-block;padding:8px 0}
-.hw{position:relative;overflow:hidden}
-.hw::before{content:"";position:absolute;inset:0;background:url(../assets/villa.webp) center 32%/cover no-repeat;opacity:.13;pointer-events:none}
+.hw{--band:clamp(44px,5vw,72px);position:relative;padding-bottom:calc(var(--band) + 28px)}
+.hw::before{content:"";position:absolute;inset:0;background:url(../assets/villa.webp) left center/cover no-repeat;opacity:.12;-webkit-mask-image:linear-gradient(to right,#000 35%,transparent 80%);mask-image:linear-gradient(to right,#000 35%,transparent 80%);pointer-events:none}
+.hw::after{content:"";position:absolute;inset-inline:0;bottom:28px;height:var(--band);background:url(../assets/pattern-band.svg) left center/auto 100% repeat-x;opacity:.4;pointer-events:none}
 .hw>*{position:relative;z-index:1}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);min-height:clamp(560px,48vw,760px)}
-.hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:22px;align-self:center;padding-block:clamp(40px,6vw,88px);color:#F6F8F7}
+.hw>header{z-index:30}
+.hero{min-height:clamp(440px,38vw,600px);display:flex;align-items:center}
+.hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:22px;width:100%;max-width:640px;padding-block:clamp(40px,5vw,72px);color:#F6F8F7}
 .hero-txt>*{animation:rise .9s cubic-bezier(.22,.8,.2,1) both}
 .hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
-.hl{background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
-.hero-art{position:relative;min-height:440px}
-.pat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:.34;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%);animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
-.tri{position:absolute;display:block;animation:tri 1.1s cubic-bezier(.22,.8,.2,1) both}
-.t1{inset:10% 2% 0 8%;background:#8DC2B8;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.t2{width:24%;aspect-ratio:1;top:12%;left:0;background:#4F747A;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.15s}
-.t3{width:13%;aspect-ratio:1;bottom:12%;right:-2%;background:#CBE5E2;clip-path:polygon(0 0,100% 100%,0 100%);animation-delay:.3s}
+.hl{display:block;width:fit-content;background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
-@keyframes bldg{from{opacity:0;transform:translateY(70px)}}
-@keyframes tri{from{opacity:0;transform:scale(.82) translateY(30px)}}
 .svcp{position:relative;overflow:hidden;background:#F6F8F7;border-radius:32px;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
 .svc{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(24px,4vw,64px)}
 .svci{display:flex;align-items:flex-start;gap:18px;width:100%;box-sizing:border-box}
@@ -97,14 +90,14 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:300px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{max-width:none}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
-.mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
-.root:has(form :focus) .mbar{display:none}
+.mbar{display:block;transition:transform .3s;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
+.root:has(form :focus) .mbar{display:none}.mbar.off{transform:translateY(110%);visibility:hidden}
 .foot{padding-bottom:104px!important}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.pat{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -144,7 +137,7 @@ def header(cur, cta_href):
 
 def band(cur, cta_href, title, sub):
     return '''<div id="top" class="hw" style="background: %s">
-%s<section class="wrap onDark" style="padding-block: clamp(48px,6vw,84px) clamp(56px,7vw,100px)">
+%s<section class="wrap onDark" style="padding-block: clamp(44px,5vw,72px)">
 <div class="in" style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 20px; color: #F6F8F7">
 <h1 class="serif vt-title" style="margin: 0; font-size: clamp(32px,4.4vw,60px); line-height: 1.35; max-width: 860px">%s</h1>
 %s
@@ -333,9 +326,6 @@ def home():
 <a class="btn" href="#process" style="border: 2px solid #F6F8F7; color: #F6F8F7; padding: 15px 32px; border-radius: 999px; font-weight: 700; font-size: 17px">كيف يتم التقييم</a>
 </div>
 <div style="font-size: 15px; color: #F6F8F7; background: rgba(39,26,52,.5); border-radius: 999px; padding: 9px 22px; max-width: 100%%; box-sizing: border-box">%s</div>
-</div>
-<div class="hero-art" aria-hidden="true">
-<img class="pat" src="assets/pattern-slants.webp" alt="" width="940" height="1240">
 </div>
 </div>
 </section>

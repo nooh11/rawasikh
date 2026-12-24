@@ -1,4 +1,17 @@
-// Reveals blocks as they scroll into view, and moves the hero building slightly with the scroll.
+// Mobile menu closes on link, outside tap or Escape. The fixed button waits until the page header is out of view.
+(function () {
+  var menu = document.querySelector('.mnav');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('.panel a'))) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+  var bar = document.querySelector('.mbar'), top = document.querySelector('.hw');
+  if (bar && top && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { bar.classList.toggle('off', e[0].isIntersecting); }).observe(top);
+  }
+})();
+
+// Reveals blocks as they scroll into view.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) return;
@@ -14,10 +27,4 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
-
-  var b = document.querySelector('.pat'), tick = false;
-  if (b) window.addEventListener('scroll', function () {
-    if (tick) return; tick = true;
-    requestAnimationFrame(function () { b.style.translate = '0 ' + Math.min(window.scrollY * 0.08, 60) + 'px'; tick = false; });
-  }, { passive: true });
 })();
