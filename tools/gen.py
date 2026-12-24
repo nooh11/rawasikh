@@ -8,7 +8,7 @@ LOGO = '/_blob/77c06de5c83f44086a653978dd0e9367'
 LOGO_W = '/_blob/f56654bd62b4f2e931846d3fd7a05251'
 GRAD = 'linear-gradient(120deg, #271A34 0%, #332B45 35%, #4F747A 70%, #8DC2B8 104%)'
 GRAD2 = 'linear-gradient(235deg, #271A34 0%, #302840 45%, #47606B 85%, #6FA39C 120%)'
-BLDG = 'assets/building.webp'
+GLASS = 'assets/glass.webp'
 LIC = 'ترخيص الهيئة السعودية للمقيّمين المعتمدين رقم [رقم الترخيص]'
 CR = 'سجل تجاري رقم [رقم السجل]'
 
@@ -66,8 +66,7 @@ details[open] .pm{transform:rotate(45deg)}
 .hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
 .hl{background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
 .hero-art{position:relative;min-height:440px}
-.hero-art::after{content:"";position:absolute;inset-inline:-30%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(203,229,226,.95),rgba(141,194,184,.35) 60%,transparent);filter:blur(3px)}
-.bldg{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;translate:-50% 0;animation:bldg 1.3s .1s cubic-bezier(.22,.8,.2,1) both}
+.glass{position:absolute;inset:-8% -6%;width:112%;height:116%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(to right,transparent 2%,#000 30%,#000 68%,transparent 98%),linear-gradient(to bottom,transparent 2%,#000 24%,#000 78%,transparent 98%);mask-image:linear-gradient(to right,transparent 2%,#000 30%,#000 68%,transparent 98%),linear-gradient(to bottom,transparent 2%,#000 24%,#000 78%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect;animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
 .tri{position:absolute;display:block;animation:tri 1.1s cubic-bezier(.22,.8,.2,1) both}
 .t1{inset:10% 2% 0 8%;background:#8DC2B8;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .t2{width:24%;aspect-ratio:1;top:12%;left:0;background:#4F747A;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.15s}
@@ -97,14 +96,14 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:220px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:300px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
 .mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}
 .foot{padding-bottom:104px!important}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.bldg,.tri{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.glass{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -335,14 +334,14 @@ def home():
 <div style="font-size: 15px; color: #F6F8F7; background: rgba(39,26,52,.5); border-radius: 999px; padding: 9px 22px; max-width: 100%%; box-sizing: border-box">%s</div>
 </div>
 <div class="hero-art" aria-hidden="true">
-<span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
+<img class="glass" src="%s" alt="" width="1100" height="1400">
 </div>
 </div>
 </section>
 </div>
 <main class="vt-main">
 
-''' % (SLANT, LIC)
+''' % (SLANT, LIC, GLASS)
 
     b += '''<section id="when" class="wrap gap">
 <div class="in stack">

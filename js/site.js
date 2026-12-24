@@ -15,9 +15,9 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
 
-  var b = document.querySelector('.bldg'), tick = false;
+  var b = document.querySelector('.glass'), tick = false;
   if (b) window.addEventListener('scroll', function () {
     if (tick) return; tick = true;
-    requestAnimationFrame(function () { b.style.translate = '-50% ' + Math.min(window.scrollY * 0.08, 60) + 'px'; tick = false; });
+    requestAnimationFrame(function () { b.style.translate = '0 ' + Math.min(window.scrollY * 0.08, 60) + 'px'; tick = false; });
   }, { passive: true });
 })();
