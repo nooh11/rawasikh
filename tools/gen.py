@@ -78,10 +78,8 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes bldg{from{opacity:0;transform:translateY(70px)}}
 @keyframes tri{from{opacity:0;transform:scale(.82) translateY(30px)}}
 .svcp{position:relative;overflow:hidden;background:#F6F8F7;border-radius:32px;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
-.svcp .wm{position:absolute;left:-4%;top:50%;width:56%;translate:0 -50%;opacity:.05;pointer-events:none}
 .svc{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(24px,4vw,64px)}
 .svci{display:flex;align-items:flex-start;gap:18px;width:100%;box-sizing:border-box}
-.svci:nth-child(even){margin-top:clamp(28px,4vw,60px)}
 .svci .num{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#271A34;color:#F6F8F7;font-weight:700;font-size:26px;line-height:1;transition:background .3s,color .3s,transform .3s cubic-bezier(.22,.8,.2,1)}
 .svci:hover .num{background:#8DC2B8;color:#271A34;transform:translateY(-4px)}
 .svci .t{display:block;font-weight:700;font-size:clamp(20px,2vw,27px);line-height:1.45}
@@ -99,7 +97,7 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:300px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:300px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
 .mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}
@@ -359,7 +357,6 @@ def home():
     b += '''<section id="services" class="wrap gap" style="background: #FFFFFF">
 <div class="in">
 <div class="svcp">
-<img class="wm" src="%s" alt="">
 <h2 class="serif h2" style="position: relative">خدماتنا</h2>
 <div class="svc">
 %s</div>
@@ -368,7 +365,7 @@ def home():
 </div>
 </section>
 
-''' % (LOGO, svc('01', 'التقييم العقاري', 'REAL ESTATE VALUATION', 'العقارات السكنية والتجارية والأراضي') + svc('02', 'التقييم الصناعي', 'INDUSTRIAL VALUATION', 'المصانع والمستودعات والأراضي الصناعية') + svc('03', 'الدراسات العقارية', 'STUDIES', 'دراسات السوق والجدوى وأفضل استخدام للأرض') + svc('04', 'الاستشارات العقارية', 'ADVISORY', 'رأي مهني قبل البيع أو الشراء أو التطوير'), SERV)
+''' % (svc('01', 'التقييم العقاري', 'REAL ESTATE VALUATION', 'العقارات السكنية والتجارية والأراضي') + svc('02', 'التقييم الصناعي', 'INDUSTRIAL VALUATION', 'المصانع والمستودعات والأراضي الصناعية') + svc('03', 'الدراسات العقارية', 'STUDIES', 'دراسات السوق والجدوى وأفضل استخدام للأرض') + svc('04', 'الاستشارات العقارية', 'ADVISORY', 'رأي مهني قبل البيع أو الشراء أو التطوير'), SERV)
 
     b += '''<section id="process" class="wrap gap">
 <div class="in stack">
