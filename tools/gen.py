@@ -94,27 +94,12 @@ details[open] .pm{transform:rotate(45deg)}
 .live .ico *{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1);animation-delay:calc(var(--n,0)*.5s + .6s)}
 .steps.live .ico,.steps.live .ico *,.steps.live .ln b{animation-duration:8s;animation-iteration-count:infinite;animation-delay:calc(var(--n)*2s + 1s)}
 .steps.live .ico{animation-name:glow}.steps.live .ln b{animation-name:run;animation-timing-function:linear}
-.live .a-swing{animation-name:swing;transform-origin:24px 13px}
-.live .a-c1{animation-name:drop1}.live .a-c2{animation-name:drop2}.live .a-c3{animation-name:drop3}
-.live .a-q1{animation-name:q1}.live .a-q2{animation-name:q2}.live .a-q3{animation-name:q3}.live .a-q4{animation-name:q4}
-.live .a-b1{animation-name:bar1;transform-origin:0 36px}.live .a-b2{animation-name:bar2;transform-origin:0 36px}.live .a-b3{animation-name:bar3;transform-origin:0 36px}
 .live .a-fly{animation-name:fly}.live .a-look{animation-name:look}.live .a-pin{animation-name:pin}
 .a-draw{stroke-dasharray:1 1.2}.live .a-draw{animation-name:draw}.live .a-draw.d2{animation-name:draw2}
 .live .a-s1{animation-name:smoke}.live .a-s2{animation-name:smoke2}
 @keyframes glow{0%,24%,100%{background-color:#E3EFED}4%,18%{background-color:#8DC2B8}}
 @keyframes run{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateX(-100%)}25%,100%{opacity:0;transform:translateX(-100%)}}
 @keyframes runy{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateY(100%)}25%,100%{opacity:0;transform:translateY(100%)}}
-@keyframes swing{0%,44%,100%{transform:none}8%{transform:rotate(11deg)}17%{transform:rotate(-8deg)}26%{transform:rotate(5deg)}35%{transform:rotate(-2deg)}}
-@keyframes drop1{0%{opacity:0;transform:translateY(-16px)}8%,100%{opacity:1;transform:none}}
-@keyframes drop2{0%,8%{opacity:0;transform:translateY(-16px)}16%,100%{opacity:1;transform:none}}
-@keyframes drop3{0%,16%{opacity:0;transform:translateY(-16px)}24%,100%{opacity:1;transform:none}}
-@keyframes q1{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,-3px)}}
-@keyframes q2{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,-3px)}}
-@keyframes q3{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,3px)}}
-@keyframes q4{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,3px)}}
-@keyframes bar1{0%{transform:scaleY(0)}12%,100%{transform:none}}
-@keyframes bar2{0%,6%{transform:scaleY(0)}18%,100%{transform:none}}
-@keyframes bar3{0%,12%{transform:scaleY(0)}24%,100%{transform:none}}
 @keyframes fly{0%,3%,22%,100%{transform:none}10%{transform:translate(-46px,-18px)}10.01%{transform:translate(46px,18px)}}
 @keyframes look{0%,20%,100%{transform:none}5%{transform:translateX(6px)}13%{transform:translateX(-6px)}}
 @keyframes pin{0%{opacity:0;transform:translateY(-14px)}10%{opacity:1;transform:none}15%{transform:translateY(-4px)}20%,100%{opacity:1;transform:none}}
@@ -169,10 +154,10 @@ def ico(inner):
     return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48">%s</svg></span>' % inner
 
 
-IC_SALE = ico('<path d="M11 43V6M6 13h36"></path><g class="a-swing"><path d="M18 13v6M36 13v6"></path><rect x="15" y="19" width="24" height="17" rx="2"></rect><path class="m" d="M22 31v-5l5-4 5 4v5z"></path></g>')
-IC_LOAN = ico('<path d="M3 23l12-10 12 10M7 20v19h16V20"></path><path d="M13 39v-9h4v9"></path><g class="m"><ellipse class="a-c1" cx="37" cy="36" rx="7" ry="3"></ellipse><ellipse class="a-c2" cx="37" cy="30" rx="7" ry="3"></ellipse><ellipse class="a-c3" cx="37" cy="24" rx="7" ry="3"></ellipse></g>')
-IC_SPLIT = ico('<rect class="a-q1" x="8" y="8" width="15" height="15" rx="1.5"></rect><rect class="a-q2 m f" x="25" y="8" width="15" height="15" rx="1.5"></rect><rect class="a-q3" x="8" y="25" width="15" height="15" rx="1.5"></rect><rect class="a-q4" x="25" y="25" width="15" height="15" rx="1.5"></rect>')
-IC_BOOKS = ico('<path d="M10 5h19l9 9v29H10z"></path><path d="M29 5v9h9"></path><path class="a-b1" d="M17 36v-7"></path><path class="a-b2" d="M24 36V25"></path><path class="a-b3 m" d="M31 36V20"></path>')
+IC_SALE = ico('<path d="M11 43V6M6 13h36"></path><g><path d="M18 13v6M36 13v6"></path><rect x="15" y="19" width="24" height="17" rx="2"></rect><path class="m" d="M22 31v-5l5-4 5 4v5z"></path></g>')
+IC_LOAN = ico('<path d="M3 23l12-10 12 10M7 20v19h16V20"></path><path d="M13 39v-9h4v9"></path><g class="m"><ellipse cx="37" cy="36" rx="7" ry="3"></ellipse><ellipse cx="37" cy="30" rx="7" ry="3"></ellipse><ellipse cx="37" cy="24" rx="7" ry="3"></ellipse></g>')
+IC_SPLIT = ico('<rect x="8" y="8" width="15" height="15" rx="1.5"></rect><rect class="m f" x="25" y="8" width="15" height="15" rx="1.5"></rect><rect x="8" y="25" width="15" height="15" rx="1.5"></rect><rect x="25" y="25" width="15" height="15" rx="1.5"></rect>')
+IC_BOOKS = ico('<path d="M10 5h19l9 9v29H10z"></path><path d="M29 5v9h9"></path><path d="M17 36v-7"></path><path d="M24 36V25"></path><path class="m" d="M31 36V20"></path>')
 IC_SEND = ico('<g class="a-fly"><path d="M6 9l36 12-15 6-6 15z"></path><path class="m" d="M6 9l21 18"></path></g>')
 IC_OFFER = ico('<path d="M11 6h26v37l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3-4.3 3z"></path><path class="a-draw" pathLength="1" d="M31 15H17"></path><path class="a-draw d2" pathLength="1" d="M31 22H17"></path><path class="a-draw d2 m" pathLength="1" d="M31 30h-7"></path>')
 IC_LOOK = ico('<path class="m" d="M15 26v-6l6-5 6 5v6z"></path><g class="a-look"><circle cx="21" cy="21" r="14"></circle><path d="M31 31l11 11"></path></g>')
@@ -327,7 +312,7 @@ PURPOSES = [
 
 def purposes(card_bg):
     icons = [IC_SALE, IC_LOAN, IC_SPLIT, IC_BOOKS]
-    return ''.join('<div class="card" data-live style="--n: %d; background: %s">%s<h3 class="h3" style="margin-top: 8px">%s</h3><p class="txt">%s</p></div>\n' % (n, card_bg, icons[n], t, d) for n, (t, d) in enumerate(PURPOSES))
+    return ''.join('<div class="card" style="background: %s">%s<h3 class="h3" style="margin-top: 8px">%s</h3><p class="txt">%s</p></div>\n' % (card_bg, icons[n], t, d) for n, (t, d) in enumerate(PURPOSES))
 
 
 MOCK_ROW = '<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid #D9DDDB; font-size: 15px"><span style="color: #3A354C">%s</span><span style="width: %dpx; height: 10px; border-radius: 5px; background: #CBE5E2"></span></div>\n'

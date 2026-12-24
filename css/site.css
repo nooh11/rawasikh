@@ -80,27 +80,12 @@ details[open] .pm{transform:rotate(45deg)}
 .live .ico *{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1);animation-delay:calc(var(--n,0)*.5s + .6s)}
 .steps.live .ico,.steps.live .ico *,.steps.live .ln b{animation-duration:8s;animation-iteration-count:infinite;animation-delay:calc(var(--n)*2s + 1s)}
 .steps.live .ico{animation-name:glow}.steps.live .ln b{animation-name:run;animation-timing-function:linear}
-.live .a-swing{animation-name:swing;transform-origin:24px 13px}
-.live .a-c1{animation-name:drop1}.live .a-c2{animation-name:drop2}.live .a-c3{animation-name:drop3}
-.live .a-q1{animation-name:q1}.live .a-q2{animation-name:q2}.live .a-q3{animation-name:q3}.live .a-q4{animation-name:q4}
-.live .a-b1{animation-name:bar1;transform-origin:0 36px}.live .a-b2{animation-name:bar2;transform-origin:0 36px}.live .a-b3{animation-name:bar3;transform-origin:0 36px}
 .live .a-fly{animation-name:fly}.live .a-look{animation-name:look}.live .a-pin{animation-name:pin}
 .a-draw{stroke-dasharray:1 1.2}.live .a-draw{animation-name:draw}.live .a-draw.d2{animation-name:draw2}
 .live .a-s1{animation-name:smoke}.live .a-s2{animation-name:smoke2}
 @keyframes glow{0%,24%,100%{background-color:#E3EFED}4%,18%{background-color:#8DC2B8}}
 @keyframes run{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateX(-100%)}25%,100%{opacity:0;transform:translateX(-100%)}}
 @keyframes runy{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateY(100%)}25%,100%{opacity:0;transform:translateY(100%)}}
-@keyframes swing{0%,44%,100%{transform:none}8%{transform:rotate(11deg)}17%{transform:rotate(-8deg)}26%{transform:rotate(5deg)}35%{transform:rotate(-2deg)}}
-@keyframes drop1{0%{opacity:0;transform:translateY(-16px)}8%,100%{opacity:1;transform:none}}
-@keyframes drop2{0%,8%{opacity:0;transform:translateY(-16px)}16%,100%{opacity:1;transform:none}}
-@keyframes drop3{0%,16%{opacity:0;transform:translateY(-16px)}24%,100%{opacity:1;transform:none}}
-@keyframes q1{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,-3px)}}
-@keyframes q2{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,-3px)}}
-@keyframes q3{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,3px)}}
-@keyframes q4{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,3px)}}
-@keyframes bar1{0%{transform:scaleY(0)}12%,100%{transform:none}}
-@keyframes bar2{0%,6%{transform:scaleY(0)}18%,100%{transform:none}}
-@keyframes bar3{0%,12%{transform:scaleY(0)}24%,100%{transform:none}}
 @keyframes fly{0%,3%,22%,100%{transform:none}10%{transform:translate(-46px,-18px)}10.01%{transform:translate(46px,18px)}}
 @keyframes look{0%,20%,100%{transform:none}5%{transform:translateX(6px)}13%{transform:translateX(-6px)}}
 @keyframes pin{0%{opacity:0;transform:translateY(-14px)}10%{opacity:1;transform:none}15%{transform:translateY(-4px)}20%,100%{opacity:1;transform:none}}
