@@ -44,7 +44,6 @@ details[open] .pm{transform:rotate(45deg)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .s7{grid-column:span 7}.s5{grid-column:span 5}
 .cell{min-height:280px}
-.srow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;gap:clamp(24px,3.4vw,56px);align-items:center}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
 .split7{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .ctas a{text-align:center}
@@ -80,6 +79,63 @@ details[open] .pm{transform:rotate(45deg)}
 .svci .d{display:block;font-size:16.5px;color:#3A354C;margin-top:2px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .rv.on{opacity:1;transform:none}
+.ico{flex:none;width:76px;height:76px;border-radius:999px;overflow:hidden;background:#E3EFED;color:#271A34;display:flex;align-items:center;justify-content:center}
+.ico svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .m{stroke:#5FA093}.ico .f{fill:#8DC2B8}
+.onDark .ico{background:rgba(255,255,255,.1);color:#F6F8F7}.onDark .ico .m{stroke:#8DC2B8}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.steps .tx{display:flex;flex-direction:column;gap:6px}
+.ln{position:absolute;top:37px;inset-inline-start:92px;inset-inline-end:-16px;height:2px;background:repeating-linear-gradient(to left,#8DC2B8 0 6px,transparent 6px 12px)}
+.ln b{position:absolute;inset:0;opacity:0}
+.ln b::before{content:"";position:absolute;right:0;top:-4px;width:10px;height:10px;border-radius:99px;background:#271A34}
+.steps>.rv{transform:translateX(56px);transition-delay:calc(var(--i,0)*170ms)}.steps>.rv.on{transform:none}
+.rv .ln{clip-path:inset(-8px 0 -8px 100%);transition:clip-path .7s calc(var(--i,0)*170ms + .45s) ease-out}.rv.on .ln{clip-path:inset(-8px -8px -8px -8px)}
+.live .ico *{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1);animation-delay:calc(var(--n,0)*.5s + .6s)}
+.steps.live .ico,.steps.live .ico *,.steps.live .ln b{animation-duration:8s;animation-iteration-count:infinite;animation-delay:calc(var(--n)*2s + 1s)}
+.steps.live .ico{animation-name:glow}.steps.live .ln b{animation-name:run;animation-timing-function:linear}
+.live .a-swing{animation-name:swing;transform-origin:24px 13px}
+.live .a-c1{animation-name:drop1}.live .a-c2{animation-name:drop2}.live .a-c3{animation-name:drop3}
+.live .a-q1{animation-name:q1}.live .a-q2{animation-name:q2}.live .a-q3{animation-name:q3}.live .a-q4{animation-name:q4}
+.live .a-b1{animation-name:bar1;transform-origin:0 36px}.live .a-b2{animation-name:bar2;transform-origin:0 36px}.live .a-b3{animation-name:bar3;transform-origin:0 36px}
+.live .a-fly{animation-name:fly}.live .a-look{animation-name:look}.live .a-pin{animation-name:pin}
+.a-draw{stroke-dasharray:1 1.2}.live .a-draw{animation-name:draw}.live .a-draw.d2{animation-name:draw2}
+.live .a-s1{animation-name:smoke}.live .a-s2{animation-name:smoke2}
+@keyframes glow{0%,24%,100%{background-color:#E3EFED}4%,18%{background-color:#8DC2B8}}
+@keyframes run{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateX(-100%)}25%,100%{opacity:0;transform:translateX(-100%)}}
+@keyframes runy{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:none}23%{opacity:1;transform:translateY(100%)}25%,100%{opacity:0;transform:translateY(100%)}}
+@keyframes swing{0%,44%,100%{transform:none}8%{transform:rotate(11deg)}17%{transform:rotate(-8deg)}26%{transform:rotate(5deg)}35%{transform:rotate(-2deg)}}
+@keyframes drop1{0%{opacity:0;transform:translateY(-16px)}8%,100%{opacity:1;transform:none}}
+@keyframes drop2{0%,8%{opacity:0;transform:translateY(-16px)}16%,100%{opacity:1;transform:none}}
+@keyframes drop3{0%,16%{opacity:0;transform:translateY(-16px)}24%,100%{opacity:1;transform:none}}
+@keyframes q1{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,-3px)}}
+@keyframes q2{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,-3px)}}
+@keyframes q3{0%,46%,100%{transform:none}12%,34%{transform:translate(-3px,3px)}}
+@keyframes q4{0%,46%,100%{transform:none}12%,34%{transform:translate(3px,3px)}}
+@keyframes bar1{0%{transform:scaleY(0)}12%,100%{transform:none}}
+@keyframes bar2{0%,6%{transform:scaleY(0)}18%,100%{transform:none}}
+@keyframes bar3{0%,12%{transform:scaleY(0)}24%,100%{transform:none}}
+@keyframes fly{0%,3%,22%,100%{transform:none}10%{transform:translate(-46px,-18px)}10.01%{transform:translate(46px,18px)}}
+@keyframes look{0%,20%,100%{transform:none}5%{transform:translateX(6px)}13%{transform:translateX(-6px)}}
+@keyframes pin{0%{opacity:0;transform:translateY(-14px)}10%{opacity:1;transform:none}15%{transform:translateY(-4px)}20%,100%{opacity:1;transform:none}}
+@keyframes draw{0%,2%{stroke-dashoffset:1.1}11%,100%{stroke-dashoffset:0}}
+@keyframes draw2{0%,8%{stroke-dashoffset:1.1}17%,100%{stroke-dashoffset:0}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,5px)}14%{opacity:1;transform:none}30%{opacity:0;transform:translate(-5px,-5px)}42%,100%{opacity:1;transform:none}}
+@keyframes smoke2{0%,8%{opacity:0;transform:translate(0,7px)}22%{opacity:1;transform:none}38%{opacity:0;transform:translate(-6px,-4px)}50%,100%{opacity:1;transform:none}}
+.railh{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.arr{display:flex;gap:10px}.arr[hidden]{display:none}
+.arr button{width:52px;height:52px;border-radius:999px;border:0;background:#271A34;color:#F6F8F7;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.arr button:hover{background:#8DC2B8;color:#271A34}.arr button:disabled{background:#E3E7E6;color:#8B8794;cursor:default}
+.arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail{--pad:clamp(20px,5vw,72px);display:flex;gap:20px;margin-top:clamp(28px,3.4vw,44px);margin-inline:calc(-1*var(--pad));padding:4px max(var(--pad),calc((100% + 2*var(--pad) - 1200px)/2));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--pad),calc((100% - 1200px)/2));scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.rail:focus-visible{outline:3px solid #8DC2B8;outline-offset:-3px}
+.scard{flex:none;scroll-snap-align:start;box-sizing:border-box;width:min(82vw,440px);border-radius:24px;padding:clamp(26px,2.8vw,38px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.scard h3{margin:4px 0 0;font-size:clamp(23px,2.2vw,30px);line-height:1.4}
+.scard p{margin:0;font-size:17px}
+.scard .kinds{display:flex;flex-wrap:wrap;gap:8px;color:#271A34}
+.scard .btn{margin-top:auto;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
 @view-transition{navigation:auto}
 .vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
@@ -90,23 +146,40 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{max-width:none}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{max-width:none}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
 .mbar{display:block;transition:transform .3s;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}.mbar.off{transform:translateY(110%);visibility:hidden}
 .foot{padding-bottom:104px!important}}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{flex-direction:row;gap:20px;padding-bottom:36px}.steps li:last-child{padding-bottom:0}.steps .tx{padding-top:8px}
+.ln{top:84px;bottom:8px;inset-inline-start:37px;inset-inline-end:auto;width:2px;height:auto;background:repeating-linear-gradient(to bottom,#8DC2B8 0 6px,transparent 6px 12px)}
+.ln b::before{right:-4px;top:0}.steps.live .ln b{animation-name:runy}
+.rv .ln{clip-path:inset(0 -8px 100% -8px)}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv,.steps>.rv{opacity:1;transform:none;transition:none}.live *{animation:none!important}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
 SLANT = '<svg aria-hidden="true" width="200" height="18" viewBox="0 0 220 20"><polygon points="0,17 218,0 214,7 14,20" fill="#8DC2B8"></polygon></svg>'
 DIAMOND = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="2" fill="#8DC2B8" transform="rotate(45 11 11)"></rect></svg>'
 PLUS = '<svg class="pm" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#271A34" stroke-width="2" fill="none"></path></svg>'
-IC_HOME = '<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="%s" stroke-width="2" stroke-linejoin="round"><path d="M8 26L28 9l20 17v21H8z"></path><path d="M22 47V33h12v14"></path></svg>'
-IC_COM = '<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="%s" stroke-width="2" stroke-linejoin="round"><path d="M12 47V11h20v36M32 23h12v24M8 47h40"></path><path d="M19 19h6M19 27h6M19 35h6"></path></svg>'
-IC_LAND = '<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="%s" stroke-width="2" stroke-linejoin="round"><path d="M8 40l14-24 26 6-8 26z"></path><path d="M8 40l32 8" stroke="#8DC2B8"></path></svg>'
+# animated icons, 48 x 48; .m is the mint line, a-* names the motion in the stylesheet
+def ico(inner):
+    return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48">%s</svg></span>' % inner
+
+
+IC_SALE = ico('<path d="M11 43V6M6 13h36"></path><g class="a-swing"><path d="M18 13v6M36 13v6"></path><rect x="15" y="19" width="24" height="17" rx="2"></rect><path class="m" d="M22 31v-5l5-4 5 4v5z"></path></g>')
+IC_LOAN = ico('<path d="M3 23l12-10 12 10M7 20v19h16V20"></path><path d="M13 39v-9h4v9"></path><g class="m"><ellipse class="a-c1" cx="37" cy="36" rx="7" ry="3"></ellipse><ellipse class="a-c2" cx="37" cy="30" rx="7" ry="3"></ellipse><ellipse class="a-c3" cx="37" cy="24" rx="7" ry="3"></ellipse></g>')
+IC_SPLIT = ico('<rect class="a-q1" x="8" y="8" width="15" height="15" rx="1.5"></rect><rect class="a-q2 m f" x="25" y="8" width="15" height="15" rx="1.5"></rect><rect class="a-q3" x="8" y="25" width="15" height="15" rx="1.5"></rect><rect class="a-q4" x="25" y="25" width="15" height="15" rx="1.5"></rect>')
+IC_BOOKS = ico('<path d="M10 5h19l9 9v29H10z"></path><path d="M29 5v9h9"></path><path class="a-b1" d="M17 36v-7"></path><path class="a-b2" d="M24 36V25"></path><path class="a-b3 m" d="M31 36V20"></path>')
+IC_SEND = ico('<g class="a-fly"><path d="M6 9l36 12-15 6-6 15z"></path><path class="m" d="M6 9l21 18"></path></g>')
+IC_OFFER = ico('<path d="M11 6h26v37l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3-4.3 3z"></path><path class="a-draw" pathLength="1" d="M31 15H17"></path><path class="a-draw d2" pathLength="1" d="M31 22H17"></path><path class="a-draw d2 m" pathLength="1" d="M31 30h-7"></path>')
+IC_LOOK = ico('<path class="m" d="M15 26v-6l6-5 6 5v6z"></path><g class="a-look"><circle cx="21" cy="21" r="14"></circle><path d="M31 31l11 11"></path></g>')
+IC_DONE = ico('<path d="M10 5h19l9 9v29H10z"></path><path d="M29 5v9h9"></path><path class="a-draw m" pathLength="1" d="M17 28l5 5 10-10"></path>')
+IC_PLANT = ico('<path d="M6 42V24l9 6v-6l9 6v-6l6 4V14h8v28z"></path><path d="M14 36h3M22 36h3"></path><circle class="a-s1 m" cx="33" cy="8" r="2"></circle><circle class="a-s2 m" cx="26" cy="5" r="2"></circle>')
+IC_STUDY = ico('<path d="M13 27H9L4 42h40l-5-15h-4"></path><g class="a-pin"><path d="M24 36c-6-7-9-11-9-16a9 9 0 0118 0c0 5-3 9-9 16z"></path><circle class="m" cx="24" cy="20" r="3"></circle></g>')
+IC_ADVICE = ico('<path d="M6 8h36v25H22l-9 8v-8H6z"></path><path class="a-draw m" pathLength="1" d="M34 17H14"></path><path class="a-draw d2 m" pathLength="1" d="M34 24H21"></path>')
 
 
 def link(cur, target, home_anchor=None):
@@ -246,14 +319,15 @@ def numbers(extra_top=''):
 
 PURPOSES = [
     ('بيع أو شراء', 'تدخل التفاوض وأنت تعرف القيمة السوقية للعقار، ومعك تقرير تستند إليه.'),
-    ('تمويل عقاري', 'تحتاج قيمة العقار لطلب تمويل أو رهن. ونوضّح لك أولًا إن كانت جهة التمويل تشترط مقيّمًا من قائمتها.'),
+    ('تمويل عقاري', 'قيمة العقار لطلب تمويل أو رهن. ونوضّح لك إن كانت الجهة تشترط مقيّمًا من قائمتها.'),
     ('تقسيم تركة', 'قيمة مستقلة لكل عقار في التركة، تكون أساسًا للقسمة بين الورثة.'),
     ('قوائم مالية', 'تقييم عقارات المنشأة لأغراض القوائم المالية والتقارير الدورية.'),
 ]
 
 
 def purposes(card_bg):
-    return ''.join('<div class="card" style="background: %s">%s<h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (card_bg, DIAMOND, t, d) for t, d in PURPOSES)
+    icons = [IC_SALE, IC_LOAN, IC_SPLIT, IC_BOOKS]
+    return ''.join('<div class="card" data-live style="--n: %d; background: %s">%s<h3 class="h3" style="margin-top: 8px">%s</h3><p class="txt">%s</p></div>\n' % (n, card_bg, icons[n], t, d) for n, (t, d) in enumerate(PURPOSES))
 
 
 MOCK_ROW = '<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid #D9DDDB; font-size: 15px"><span style="color: #3A354C">%s</span><span style="width: %dpx; height: 10px; border-radius: 5px; background: #CBE5E2"></span></div>\n'
@@ -310,7 +384,7 @@ return {};
 def home():
     cell = 'box-sizing: border-box; border-radius: 24px; padding: clamp(28px,3vw,44px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px'
     ct = lambda t, d, c: '<span style="display: flex; flex-direction: column; gap: 8px"><span class="serif" style="font-size: clamp(22px,2.2vw,30px); line-height: 1.4">%s</span><span style="font-size: 17px; color: %s; max-width: 440px">%s</span></span>' % (t, c, d)
-    step = lambda n, t, d: '<div style="display: flex; flex-direction: column; gap: 10px"><div class="serif" style="font-size: 60px; line-height: 1; color: #8DC2B8">%d</div><div style="height: 2px; background: #271A34; margin: 12px 0 8px"></div><h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (n, t, d)
+    step = lambda n, ic, t, d: '<li style="--n: %d">%s%s<div class="tx"><h3 class="h3">%s</h3><p class="txt">%s</p></div></li>\n' % (n, ic, '<span class="ln" aria-hidden="true"><b></b></span>' if n < 3 else '', t, d)
     promise = lambda t: '<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px"><span style="flex: none; margin-top: 4px">%s</span><span>%s</span></li>\n' % (DIAMOND, t)
     val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
     slot = '<div data-picture-slot="contain" style="height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
@@ -359,8 +433,8 @@ def home():
 
     b += '''<section id="process" class="wrap gap">
 <div class="in stack">
-%s<div class="g4" style="gap: 40px 32px">
-%s</div>
+%s<ol class="steps" data-live>
+%s</ol>
 <div class="split" style="background: #FFFFFF; border-radius: 24px; box-sizing: border-box; padding: clamp(26px,3.4vw,48px); align-items: center">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h3 class="serif" style="margin: 0; font-size: clamp(22px,2.2vw,30px); line-height: 1.4">ما نلتزم به</h3>
@@ -374,7 +448,7 @@ def home():
 </section>
 
 ''' % (head('خطوات التقييم', 'من طلبك إلى استلام التقرير.'),
-       step(1, 'ترسل الطلب', 'بيانات العقار والغرض من التقييم.') + step(2, 'تستلم عرض السعر', 'نراجع المستندات ونحدّد السعر والمدة.') + step(3, 'نعاين ونحلّل', 'معاينة العقار وتحليل بيانات السوق المحيط.') + step(4, 'تستلم التقرير', 'تقرير مكتوب يوضّح القيمة وأساسها.'),
+       step(0, IC_SEND, 'ترسل الطلب', 'بيانات العقار والغرض من التقييم.') + step(1, IC_OFFER, 'تستلم عرض السعر', 'نراجع المستندات ونحدّد السعر والمدة.') + step(2, IC_LOOK, 'نعاين ونحلّل', 'معاينة العقار وتحليل بيانات السوق المحيط.') + step(3, IC_DONE, 'تستلم التقرير', 'تقرير مكتوب يوضّح القيمة وأساسها.'),
        promise('السعر والمدة مكتوبان في العرض قبل أن نبدأ.') + promise('السعر في العرض شامل ضريبة القيمة المضافة.') + promise('مستنداتك تُستخدم للتقييم فقط.') + promise('التقييم رأي مستقل، لا يتأثر بالقيمة التي يتمناها أي طرف.'))
 
     b += '''<section id="about" class="wrap gap" style="background: #FFFFFF">
@@ -423,36 +497,36 @@ def home():
 
 # ---------------------------------------------------------------- services
 def services():
-    def row(icon, title, lead, kinds, bg, onDark=False):
+    def row(n, icon, title, lead, kinds, bg, onDark=False):
         col = '#E8EAE9' if onDark else '#3A354C'
         pills = ''.join('<span class="pill"%s>%s</span>' % (' style="background: #F0F2F1"' if bg == '#FFFFFF' else '', k) for k in kinds)
         btn = ('background: #8DC2B8; color: #271A34' if onDark else 'background: #271A34; color: #F6F8F7')
-        return '''<div class="srow%s" style="background: %s; %sborder-radius: 24px; box-sizing: border-box; padding: clamp(26px,3.6vw,52px)">
-<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+        return '''<article class="scard%s" data-live style="--n: %d; background: %s%s">
 %s
-<h3 class="serif" style="margin: 0; font-size: clamp(24px,2.4vw,32px); line-height: 1.4">%s</h3>
-</div>
-<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
-<p style="margin: 0; font-size: 18px; color: %s; max-width: 560px">%s</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; color: #271A34">%s</div>
-</div>
-<a class="btn" href="%s" style="%s; padding: 15px 30px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap">اطلب عرض السعر</a>
-</div>
-''' % (' onDark' if onDark else '', bg, 'color: #F6F8F7; ' if onDark else '', icon, title, col, lead, pills, REQ, btn)
+<h3 class="serif">%s</h3>
+<p style="color: %s">%s</p>
+<div class="kinds">%s</div>
+<a class="btn" href="%s" style="%s">اطلب عرض السعر</a>
+</article>
+''' % (' onDark' if onDark else '', n, bg, '; color: #F6F8F7' if onDark else '', icon, title, col, lead, pills, REQ, btn)
     item = lambda t, d: '<div style="padding: 20px 0; border-top: 1px solid #D9DDDB"><h3 class="h3">%s</h3><p class="txt" style="margin-top: 4px">%s</p></div>\n' % (t, d)
     b = band(SERV, REQ, 'خدمات التقييم والدراسات العقارية', 'تقييم عقاري وصناعي، ودراسات واستشارات عقارية. اختر الخدمة الأقرب لحاجتك واطلب عرض السعر.')
     b += '''<section id="types" class="wrap gap">
-<div class="in stack">
-%s<div style="display: flex; flex-direction: column; gap: 20px">
-%s%s%s%s</div>
+<div class="in railh">
+%s<div class="arr" hidden>
+<button type="button" data-go="-1" aria-label="الخدمة السابقة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<button type="button" data-go="1" aria-label="الخدمة التالية"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
 </div>
+</div>
+<div class="rail" tabindex="0" role="region" aria-label="خدماتنا">
+%s%s%s%s</div>
 </section>
 
 ''' % (head('خدماتنا'),
-       row(IC_HOME % '#8DC2B8', 'التقييم العقاري', 'نعاين العقار ونقارنه بعقارات مشابهة في الحي نفسه. والعقار المؤجَّر ندرس عقوده ودخله، والأرض نراجع نظام البناء المسموح فيها.', ['فيلا', 'شقة', 'عمارة', 'محل', 'مكتب', 'مجمع تجاري', 'أرض'], '#271A34', True),
-       row(IC_COM % '#271A34', 'التقييم الصناعي', 'نقيّم العقار الصناعي بأرضه ومبانيه، مع مراعاة موقعه من الطرق والخدمات واستخدامه المرخَّص.', ['مصنع', 'مستودع', 'ورشة', 'أرض صناعية'], '#A7D0CA'),
-       row(IC_LAND % '#271A34', 'الدراسات العقارية', 'قبل أن تبني أو تشتري أرضًا، ندرس لك السوق المحيط والطلب المتوقع، ونبيّن أي استخدام يعطي الأرض أعلى قيمة.', ['دراسة سوق', 'دراسة جدوى', 'أعلى وأفضل استخدام'], '#FFFFFF'),
-       row(IC_HOME % '#271A34', 'الاستشارات العقارية', 'تعرض علينا القرار الذي أمامك، ونعطيك رأيًا مهنيًا مكتوبًا مبنيًا على أرقام السوق.', ['بيع أو شراء', 'تطوير', 'إدارة محفظة عقارية'], '#CBE5E2'))
+       row(0, IC_LOOK, 'التقييم العقاري', 'نعاين العقار ونقارنه بعقارات مشابهة في الحي نفسه. والعقار المؤجَّر ندرس عقوده ودخله، والأرض نراجع نظام البناء المسموح فيها.', ['فيلا', 'شقة', 'عمارة', 'محل', 'مكتب', 'مجمع تجاري', 'أرض'], '#271A34', True),
+       row(1, IC_PLANT, 'التقييم الصناعي', 'نقيّم العقار الصناعي بأرضه ومبانيه، مع مراعاة موقعه من الطرق والخدمات واستخدامه المرخَّص.', ['مصنع', 'مستودع', 'ورشة', 'أرض صناعية'], '#A7D0CA'),
+       row(2, IC_STUDY, 'الدراسات العقارية', 'قبل أن تبني أو تشتري أرضًا، ندرس لك السوق المحيط والطلب المتوقع، ونبيّن أي استخدام يعطي الأرض أعلى قيمة.', ['دراسة سوق', 'دراسة جدوى', 'أعلى وأفضل استخدام'], '#FFFFFF'),
+       row(3, IC_ADVICE, 'الاستشارات العقارية', 'تعرض علينا القرار الذي أمامك، ونعطيك رأيًا مهنيًا مكتوبًا مبنيًا على أرقام السوق.', ['بيع أو شراء', 'تطوير', 'إدارة محفظة عقارية'], '#CBE5E2'))
 
     b += '''<section id="purposes" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
