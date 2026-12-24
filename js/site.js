@@ -15,7 +15,7 @@
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) return;
-  var grids = '.g4,.g3,.svc,.steps,.vals';
+  var grids = '.g4,.g3,.svc,.steps';
   var items = [];
   document.querySelectorAll('main ' + grids).forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (el, i) { el.style.setProperty('--i', i % 4); items.push(el); });
@@ -81,3 +81,19 @@
   rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
   rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
 })();
+
+// Values: the panel under the mouse, focus or tap opens and the others narrow.
+document.querySelectorAll('.vals').forEach(function (box) {
+  var all = Array.prototype.slice.call(box.children);
+  all.forEach(function (el) {
+    var open = function () {
+      all.forEach(function (o) {
+        o.classList.toggle('open', o === el);
+        o.querySelector('button').setAttribute('aria-expanded', String(o === el));
+      });
+    };
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(); });
+    el.addEventListener('focusin', open);
+    el.addEventListener('click', open);
+  });
+});
