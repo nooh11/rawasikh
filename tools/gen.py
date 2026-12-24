@@ -8,6 +8,7 @@ LOGO = '/_blob/77c06de5c83f44086a653978dd0e9367'
 LOGO_W = '/_blob/f56654bd62b4f2e931846d3fd7a05251'
 GRAD = 'linear-gradient(120deg, #271A34 0%, #332B45 35%, #4F747A 70%, #8DC2B8 104%)'
 GRAD2 = 'linear-gradient(235deg, #271A34 0%, #302840 45%, #47606B 85%, #6FA39C 120%)'
+BLDG = 'assets/building.webp'
 LIC = 'ترخيص الهيئة السعودية للمقيّمين المعتمدين رقم [رقم الترخيص]'
 CR = 'سجل تجاري رقم [رقم السجل]'
 
@@ -15,6 +16,7 @@ CSS = '''
 @font-face{font-family:"Thmanyah Sans";font-weight:400;font-display:swap;src:url(/_blob/5830a9e9f7064d341d3e9f31d737a72e) format("woff2")}
 @font-face{font-family:"Thmanyah Sans";font-weight:500;font-display:swap;src:url(/_blob/e6a00d7c26175acecd40cf93bcbc7784) format("woff2")}
 @font-face{font-family:"Thmanyah Sans";font-weight:700;font-display:swap;src:url(/_blob/135146db2b4396a046d17b27f487cf85) format("woff2")}
+html{scroll-behavior:smooth}
 body{margin:0;background:#F6F8F7}
 a{color:#271A34;text-decoration:none}a:hover{color:#3A354C}
 a:focus-visible{outline:3px solid #8DC2B8;outline-offset:3px}
@@ -47,24 +49,61 @@ details[open] .pm{transform:rotate(45deg)}
 .split7{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .ctas a{text-align:center}
 .pill{display:inline-block;background:#FFFFFF;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500}
-.nav a{padding:10px 2px;border-bottom:2px solid transparent}
-.nav a[aria-current]{border-bottom-color:#8DC2B8;font-weight:700}
+.nav a{position:relative;padding:10px 2px}
+.nav a[aria-current]{font-weight:700}
+.nav a[aria-current]::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;border-radius:2px;background:#8DC2B8;view-transition-name:navmark}
 .hbar{position:relative;z-index:30}
 .mnav{display:none}
-.mnav summary{width:48px;height:48px;border-radius:999px;background:#F0F2F1;display:flex;align-items:center;justify-content:center}
+.mnav summary{width:48px;height:48px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
 .mnav .panel{position:absolute;inset-inline:0;top:calc(100% + 10px);background:#FFFFFF;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 24px 48px rgba(20,12,30,.28)}
-.mnav .panel a{padding:14px 18px;border-radius:14px;font-size:18px;font-weight:500}
+.mnav .panel a{color:#271A34;padding:14px 18px;border-radius:14px;font-size:18px;font-weight:500}
 .mnav .panel a[aria-current]{background:#F0F2F1;font-weight:700}
 .foot a{display:inline-block;padding:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);min-height:clamp(560px,48vw,760px)}
+.hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:22px;align-self:center;padding-block:clamp(40px,6vw,88px);color:#F6F8F7}
+.hero-txt>*{animation:rise .9s cubic-bezier(.22,.8,.2,1) both}
+.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
+.hl{background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
+.hero-art{position:relative;min-height:440px}
+.hero-art::after{content:"";position:absolute;inset-inline:-30%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(203,229,226,.95),rgba(141,194,184,.35) 60%,transparent);filter:blur(3px)}
+.bldg{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;translate:-50% 0;animation:bldg 1.3s .1s cubic-bezier(.22,.8,.2,1) both}
+.tri{position:absolute;display:block;animation:tri 1.1s cubic-bezier(.22,.8,.2,1) both}
+.t1{inset:10% 2% 0 8%;background:#8DC2B8;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.t2{width:24%;aspect-ratio:1;top:12%;left:0;background:#4F747A;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.15s}
+.t3{width:13%;aspect-ratio:1;bottom:12%;right:-2%;background:#CBE5E2;clip-path:polygon(0 0,100% 100%,0 100%);animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes bldg{from{opacity:0;transform:translateY(70px)}}
+@keyframes tri{from{opacity:0;transform:scale(.82) translateY(30px)}}
+.svcp{position:relative;overflow:hidden;background:#F6F8F7;border-radius:32px;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
+.svcp .wm{position:absolute;left:-4%;top:50%;width:56%;translate:0 -50%;opacity:.05;pointer-events:none}
+.svc{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(24px,4vw,64px)}
+.svci{display:flex;align-items:flex-start;gap:18px;width:100%;box-sizing:border-box}
+.svci:nth-child(even){margin-top:clamp(28px,4vw,60px)}
+.svci .num{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#271A34;color:#F6F8F7;font-weight:700;font-size:26px;line-height:1;transition:background .3s,color .3s,transform .3s cubic-bezier(.22,.8,.2,1)}
+.svci:hover .num{background:#8DC2B8;color:#271A34;transform:translateY(-4px)}
+.svci .t{display:block;font-weight:700;font-size:clamp(20px,2vw,27px);line-height:1.45}
+.svci .en{font-size:.62em;font-weight:700;letter-spacing:.08em;color:#4F747A;margin-inline:10px;white-space:nowrap;display:inline-block}
+.svci .d{display:block;font-size:16.5px;color:#3A354C;margin-top:2px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+@view-transition{navigation:auto}
+.vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+::view-transition-old(main){animation:vtout .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(main){animation:vtin .6s .12s cubic-bezier(.22,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-18px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow{grid-template-columns:minmax(0,1fr)}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:380px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
 .mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}
 .foot{padding-bottom:104px!important}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.btn,a.cell{transition:none}}
+@media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.bldg,.tri{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -85,33 +124,34 @@ def link(cur, target, home_anchor=None):
 
 def header(cur, cta_href):
     items = ''.join('<a href="%s"%s>%s</a>\n' % (link(cur, f), ' aria-current="page"' if f == cur else '', t) for f, t in NAV)
-    return '''<header class="wrap" style="padding-top: 24px">
-<div class="in hbar" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #FFFFFF; border-radius: 999px; padding: 10px 12px; padding-inline-start: 26px">
-<a href="%s" aria-label="رواسخ، الصفحة الرئيسية" style="display: flex"><img src="%s" alt="رواسخ القيمة للتقييم العقاري" style="height: 52px; width: auto; display: block"></a>
-<nav class="nav" aria-label="القائمة الرئيسية" style="display: flex; gap: 36px; font-size: 16px; font-weight: 500">
+    return '''<header class="wrap onDark" style="padding-top: 22px">
+<div class="in hbar" style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a class="vt-logo" href="%s" aria-label="رواسخ، الصفحة الرئيسية" style="display: flex"><img src="%s" alt="رواسخ القيمة للتقييم العقاري" style="height: 64px; width: auto; display: block"></a>
+<nav class="nav" aria-label="القائمة الرئيسية" style="display: flex; gap: 38px; font-size: 16.5px; font-weight: 500">
 %s</nav>
-<a class="btn hcta" href="%s" style="background: #271A34; color: #F6F8F7; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap">اطلب عرض السعر</a>
+<a class="btn hcta vt-cta" href="%s" style="background: #8DC2B8; color: #271A34; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap">اطلب عرض السعر</a>
 <details class="mnav">
-<summary aria-label="القائمة"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16" stroke="#271A34" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></summary>
+<summary aria-label="القائمة"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16" stroke="#F6F8F7" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></summary>
 <div class="panel">
 %s<a href="%s" style="background: #271A34; color: #F6F8F7; text-align: center; font-weight: 700; border-radius: 999px; margin-top: 8px">اطلب عرض السعر</a>
 </div>
 </details>
 </div>
 </header>
-''' % (link(cur, HOME), LOGO, items, cta_href, items, cta_href)
+''' % (link(cur, HOME), LOGO_W, items, cta_href, items, cta_href)
 
 
 def band(cur, cta_href, title, sub):
     return '''<div id="top" style="background: %s">
 %s<section class="wrap onDark" style="padding-block: clamp(48px,6vw,84px) clamp(56px,7vw,100px)">
 <div class="in" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; color: #F6F8F7">
-<h1 class="serif" style="margin: 0; font-size: clamp(32px,4.4vw,60px); line-height: 1.35; max-width: 860px">%s</h1>
+<h1 class="serif vt-title" style="margin: 0; font-size: clamp(32px,4.4vw,60px); line-height: 1.35; max-width: 860px">%s</h1>
 %s
 <p style="margin: 0; font-size: clamp(17px,1.45vw,20px); color: #E8EAE9; max-width: 640px">%s</p>
 </div>
 </section>
 </div>
+<main class="vt-main">
 ''' % (GRAD, header(cur, cta_href), title, SLANT, sub)
 
 
@@ -281,23 +321,28 @@ def home():
     val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
     slot = '<div data-picture-slot="contain" style="height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
     b = '<div style="background: %s; overflow: hidden">\n%s' % (GRAD, header(HOME, '#request'))
-    b += '''<section id="top" class="wrap onDark" style="padding-top: clamp(52px,7vw,104px)">
-<div class="in" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; color: #F6F8F7">
-<h1 class="serif" style="margin: 0; font-size: clamp(36px,5.2vw,70px); line-height: 1.35; max-width: 900px">اعرف قيمة عقارك قبل أن تقرّر</h1>
+    b += '''<section id="top" class="wrap onDark">
+<div class="in hero">
+<div class="hero-txt">
+<h1 class="serif vt-title" style="margin: 0; font-size: clamp(38px,5.4vw,76px); line-height: 1.42">اعرف قيمة عقارك <span class="hl">قبل أن تقرّر</span></h1>
 %s
-<p style="margin: 0; font-size: clamp(17px,1.5vw,21px); color: #E8EAE9; max-width: 640px">تقييم للعقارات السكنية والتجارية والأراضي. نعاين العقار ونحلّل سوقه، ثم نسلّمك تقريرًا مكتوبًا يبيّن القيمة وطريقة حسابها.</p>
-<div class="ctas" style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; width: 100%%; margin-top: 4px">
+<p style="margin: 0; font-size: clamp(17px,1.5vw,21px); color: #E8EAE9; max-width: 540px">تقييم للعقارات السكنية والتجارية والأراضي. نعاين العقار ونحلّل سوقه، ثم نسلّمك تقريرًا مكتوبًا يبيّن القيمة وطريقة حسابها.</p>
+<div class="ctas" style="display: flex; gap: 14px; flex-wrap: wrap; width: 100%%; margin-top: 4px">
 <a class="btn" href="#request" style="background: #8DC2B8; color: #271A34; padding: 17px 38px; border-radius: 999px; font-weight: 700; font-size: 17px">اطلب عرض السعر</a>
-<a class="btn" href="#process" style="background: #FFFFFF; color: #271A34; padding: 17px 34px; border-radius: 999px; font-weight: 700; font-size: 17px">كيف يتم التقييم</a>
+<a class="btn" href="#process" style="border: 2px solid #F6F8F7; color: #F6F8F7; padding: 15px 32px; border-radius: 999px; font-weight: 700; font-size: 17px">كيف يتم التقييم</a>
 </div>
 <div style="font-size: 15px; color: #F6F8F7; background: rgba(39,26,52,.5); border-radius: 999px; padding: 9px 22px; max-width: 100%%; box-sizing: border-box">%s</div>
-<div style="width: 100%%; display: flex; justify-content: center">
-%s</div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
+<img class="bldg" src="%s" alt="" width="941" height="1370">
+</div>
 </div>
 </section>
 </div>
+<main class="vt-main">
 
-''' % (SLANT, LIC, mock('width: min(520px, 100%); margin-top: clamp(16px,2.6vw,36px); margin-bottom: -70px; box-shadow: 0 30px 60px rgba(20,12,30,.35)'))
+''' % (SLANT, LIC, BLDG)
 
     b += '''<section id="when" class="wrap gap">
 <div class="in stack">
@@ -308,37 +353,20 @@ def home():
 
 ''' % (head('متى تحتاج إلى تقييم؟', 'اختر الحالة الأقرب لك.'), purposes('#FFFFFF'))
 
+    svc = lambda n, t, en, d: '<a class="svci" href="%s"><span class="num">%s</span><span><span class="t">%s<span class="en" dir="ltr">%s</span></span><span class="d">%s</span></span></a>\n' % (SERV, n, t, en, d)
     b += '''<section id="services" class="wrap gap" style="background: #FFFFFF">
-<div class="in stack">
-%s<div class="bento">
-<a class="cell s7 onDark" href="%s" style="%s; background: #271A34; color: #F6F8F7">
-%s
-%s
-</a>
-<a class="cell s5" href="%s" style="%s; background: #A7D0CA">
-%s
-%s
-</a>
-<a class="cell s5" href="%s" style="%s; background: #F6F8F7">
-%s
-%s
-</a>
-<a class="cell s7" href="%s" style="%s; background: #E8EAE9">
-<span style="display: flex; flex-wrap: wrap; gap: 10px">
-<span class="pill">بيانات العقار</span><span class="pill">المعاينة والصور</span><span class="pill">تحليل السوق</span><span class="pill">أسلوب التقييم</span><span class="pill">القيمة وأساسها</span>
-</span>
-%s
-</a>
+<div class="in">
+<div class="svcp">
+<img class="wm" src="%s" alt="">
+<h2 class="serif h2" style="text-align: start; position: relative">خدماتنا</h2>
+<div class="svc">
+%s</div>
+<a href="%s" style="position: relative; align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تفاصيل الخدمات</a>
 </div>
-<a href="%s" style="align-self: center; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تفاصيل الخدمات</a>
 </div>
 </section>
 
-''' % (head('خدماتنا', 'ثلاثة أنواع من العقارات، وتقرير مكتوب لكل تقييم.'),
-       SERV, cell, IC_HOME % '#8DC2B8', ct('العقارات السكنية', 'الفلل والشقق والأدوار والعمائر السكنية.', '#E8EAE9'),
-       SERV, cell, IC_COM % '#271A34', ct('العقارات التجارية', 'المحلات والمكاتب والمجمعات والمستودعات.', '#271A34'),
-       SERV, cell, IC_LAND % '#271A34', ct('الأراضي', 'الأراضي السكنية والتجارية والخام.', '#3A354C'),
-       SERV, cell, ct('ماذا يحتوي التقرير', 'كل تقرير يوضّح القيمة وكيف وصلنا إليها.', '#3A354C'), SERV)
+''' % (LOGO, svc('01', 'العقارات السكنية', 'RESIDENTIAL', 'الفلل والشقق والأدوار والعمائر السكنية') + svc('02', 'العقارات التجارية', 'COMMERCIAL', 'المحلات والمكاتب والمجمعات والمستودعات') + svc('03', 'الأراضي', 'LAND', 'الأراضي السكنية والتجارية والخام') + svc('04', 'تقرير التقييم', 'THE REPORT', 'محتوى التقرير وما تستلمه'), SERV)
 
     b += '''<section id="process" class="wrap gap">
 <div class="in stack">
@@ -401,7 +429,7 @@ def home():
 </section>
 
 ''' % (LIC, CR, form('#F6F8F7'))
-    return b + footer(HOME) + mbar('#request')
+    return b + '</main>\n' + footer(HOME) + mbar('#request')
 
 
 # ---------------------------------------------------------------- services
@@ -457,7 +485,7 @@ def services():
 ''' % (head('ماذا يحتوي التقرير', 'ستة أقسام تجدها في كل تقرير.'),
        item('بيانات العقار', 'الموقع والمساحة والوصف ونظام البناء.') + item('المعاينة', 'ما شاهده المقيّم في الموقع، مع الصور.') + item('تحليل السوق', 'العقارات والصفقات التي قارنّا بها.') + item('أسلوب التقييم', 'الأسلوب المستخدم وسبب اختياره.') + item('القيمة', 'الرقم النهائي وأساس القيمة وتاريخ التقييم.') + item('الافتراضات والقيود', 'ما بُني عليه التقييم وحدود استخدامه.'),
        mock('width: 100%; background: #FFFFFF; box-shadow: 0 24px 48px rgba(39,26,52,.12)').replace('background: #F6F8F7; color: #271A34;', 'color: #271A34;', 1))
-    return b + cta_panel().replace('class="wrap gap"', 'class="wrap gap" style="padding-top: 0"', 1) + footer(SERV) + mbar(REQ)
+    return b + cta_panel().replace('class="wrap gap"', 'class="wrap gap" style="padding-top: 0"', 1) + '</main>\n' + footer(SERV) + mbar(REQ)
 
 
 # ---------------------------------------------------------------- about
@@ -511,7 +539,7 @@ def about():
        head('التراخيص والاعتمادات'),
        rowkv('ترخيص الهيئة السعودية للمقيّمين المعتمدين', '[رقم الترخيص]') + rowkv('فرع التقييم', 'العقار') + rowkv('السجل التجاري', '[رقم السجل]') + rowkv('العنوان', '[العنوان]'),
        head('فريق التقييم'), person * 3, numbers())
-    return b + cta_panel(mint=True) + footer(ABOUT) + mbar(REQ)
+    return b + cta_panel(mint=True) + '</main>\n' + footer(ABOUT) + mbar(REQ)
 
 
 # ---------------------------------------------------------------- request
@@ -549,7 +577,7 @@ def request():
        nxt(1, 'نراجع بيانات عقارك.') + nxt(2, 'نتصل بك خلال [المدة] وقت الدوام.') + nxt(3, 'نرسل عرض السعر ومدة التنفيذ مكتوبين، والقرار لك.'),
        kv('الهاتف', '[رقم الهاتف]') + kv('البريد الإلكتروني', '[البريد الإلكتروني]') + kv('العنوان', '[العنوان]') + kv('أوقات العمل', 'الأحد إلى الخميس، [ساعات العمل]'),
        LIC, CR, head('قبل أن ترسل'), faq([FAQ_COST, FAQ_TIME, FAQ_DOCS, FAQ_GUAR]))
-    return b + footer(REQ)
+    return b + '</main>\n' + footer(REQ)
 
 
 PAGES = [(HOME, 'رواسخ - الصفحة الرئيسية', home), (SERV, 'رواسخ - خدماتنا', services), (ABOUT, 'رواسخ - من نحن', about), (REQ, 'رواسخ - اطلب تقييم', request)]

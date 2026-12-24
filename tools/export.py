@@ -43,6 +43,7 @@ for src, title, fn in gen.PAGES:
 
 %s
 </div>
+<script src="js/site.js"></script>
 </body>
 </html>
 ''' % (title, body)

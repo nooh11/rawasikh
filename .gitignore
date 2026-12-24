@@ -1,3 +1,4 @@
 tools/project/
 __pycache__/
 .DS_Store
+.claude/
