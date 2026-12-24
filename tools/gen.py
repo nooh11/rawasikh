@@ -60,14 +60,16 @@ details[open] .pm{transform:rotate(45deg)}
 .mnav .panel a{color:#271A34;padding:14px 18px;border-radius:14px;font-size:18px;font-weight:500}
 .mnav .panel a[aria-current]{background:#F0F2F1;font-weight:700}
 .foot a{display:inline-block;padding:8px 0}
+.hw{position:relative;overflow:hidden}
+.hw::before{content:"";position:absolute;inset:0;background:url(../assets/villa.webp) center 32%/cover no-repeat;opacity:.13;pointer-events:none}
+.hw>*{position:relative;z-index:1}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);min-height:clamp(560px,48vw,760px)}
 .hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:22px;align-self:center;padding-block:clamp(40px,6vw,88px);color:#F6F8F7}
 .hero-txt>*{animation:rise .9s cubic-bezier(.22,.8,.2,1) both}
 .hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
 .hl{background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
 .hero-art{position:relative;min-height:440px}
-.pat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:.75;-webkit-mask-image:linear-gradient(to right,#000 30%,transparent 96%),linear-gradient(to bottom,#000 38%,transparent 64%);mask-image:linear-gradient(to right,#000 30%,transparent 96%),linear-gradient(to bottom,#000 38%,transparent 64%);-webkit-mask-composite:source-in;mask-composite:intersect;animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
-.dia{position:absolute;left:0;bottom:clamp(24px,4vw,56px);width:min(62%,360px);height:auto;animation:rise 1s .45s cubic-bezier(.22,.8,.2,1) both}
+.pat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:.34;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 22%,transparent 100%);animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
 .tri{position:absolute;display:block;animation:tri 1.1s cubic-bezier(.22,.8,.2,1) both}
 .t1{inset:10% 2% 0 8%;background:#8DC2B8;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .t2{width:24%;aspect-ratio:1;top:12%;left:0;background:#4F747A;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.15s}
@@ -86,7 +88,7 @@ details[open] .pm{transform:rotate(45deg)}
 .svci .en{font-size:.62em;font-weight:700;letter-spacing:.08em;color:#4F747A;margin:0;white-space:nowrap;display:block;text-align:right}
 .svci .d{display:block;font-size:16.5px;color:#3A354C;margin-top:2px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
-.rv.in{opacity:1;transform:none}
+.rv.on{opacity:1;transform:none}
 @view-transition{navigation:auto}
 .vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
@@ -104,7 +106,7 @@ details[open] .pm{transform:rotate(45deg)}
 .foot{padding-bottom:104px!important}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.pat,.dia{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.pat{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -143,7 +145,7 @@ def header(cur, cta_href):
 
 
 def band(cur, cta_href, title, sub):
-    return '''<div id="top" style="background: %s">
+    return '''<div id="top" class="hw" style="background: %s">
 %s<section class="wrap onDark" style="padding-block: clamp(48px,6vw,84px) clamp(56px,7vw,100px)">
 <div class="in" style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 20px; color: #F6F8F7">
 <h1 class="serif vt-title" style="margin: 0; font-size: clamp(32px,4.4vw,60px); line-height: 1.35; max-width: 860px">%s</h1>
@@ -193,7 +195,7 @@ def mbar(href):
 
 
 def faq(items):
-    out = '<div style="width: 100%; max-width: 860px; align-self: center; border-top: 1px solid #D9DDDB">\n'
+    out = '<div style="width: 100%; max-width: 860px; align-self: flex-start; border-top: 1px solid #D9DDDB">\n'
     for q, a in items:
         out += '<details style="border-bottom: 1px solid #D9DDDB"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font-size: clamp(18px,1.6vw,21px); font-weight: 700"><span>%s</span>%s</summary><p style="margin: 0; padding: 0 0 26px; font-size: 17px; color: #3A354C; max-width: 760px">%s</p></details>\n' % (q, PLUS, a)
     return out + '</div>\n'
@@ -321,7 +323,7 @@ def home():
     promise = lambda t: '<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px"><span style="flex: none; margin-top: 4px">%s</span><span>%s</span></li>\n' % (DIAMOND, t)
     val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
     slot = '<div data-picture-slot="contain" style="height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
-    b = '<div style="background: %s; overflow: hidden">\n%s' % (GRAD, header(HOME, '#request'))
+    b = '<div class="hw" style="background: %s">\n%s' % (GRAD, header(HOME, '#request'))
     b += '''<section id="top" class="wrap onDark">
 <div class="in hero">
 <div class="hero-txt">
@@ -336,7 +338,6 @@ def home():
 </div>
 <div class="hero-art" aria-hidden="true">
 <img class="pat" src="assets/pattern-slants.webp" alt="" width="940" height="1240">
-<img class="dia" src="assets/pattern-diamonds.webp" alt="" width="846" height="406">
 </div>
 </div>
 </section>
@@ -381,7 +382,7 @@ def home():
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
 %s</ul>
 </div>
-<a class="btn" href="#request" style="align-self: center; background: #271A34; color: #F6F8F7; padding: 17px 38px; border-radius: 999px; font-weight: 700; font-size: 17px">اطلب عرض السعر</a>
+<a class="btn" href="#request" style="align-self: flex-start; background: #271A34; color: #F6F8F7; padding: 17px 38px; border-radius: 999px; font-weight: 700; font-size: 17px">اطلب عرض السعر</a>
 </div>
 </section>
 
@@ -394,7 +395,7 @@ def home():
 <p class="serif" style="margin: 0; font-size: clamp(22px,2.5vw,34px); line-height: 1.7; max-width: 880px; text-align: start">رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.</p>
 <div class="g3" style="gap: 36px 48px">
 %s</div>
-<a href="%s" style="align-self: center; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
+<a href="%s" style="align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
 </div>
 </section>
 
@@ -495,10 +496,9 @@ def about():
     val = lambda t, d: '<div class="card" style="background: #F6F8F7">%s<h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (DIAMOND, t, d)
     meth = lambda t, d, f: '<div class="card" style="background: #FFFFFF"><h3 class="h3">%s</h3><p class="txt">%s</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 500; border-top: 1px solid #D9DDDB; padding-top: 14px">%s</p></div>\n' % (t, d, f)
     rowkv = lambda k, v: '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid #D9DDDB; font-size: 17px"><span style="color: #3A354C">%s</span><span style="font-weight: 700">%s</span></div>\n' % (k, v)
-    person = '<div class="card" style="background: #F6F8F7; align-items: center; text-align: center"><div data-picture-slot="cover" style="width: 112px; height: 112px; border-radius: 999px; background: #E8EAE9; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #3A354C">صورة</div><h3 class="h3">[اسم المقيّم]</h3><p class="txt">[فئة العضوية ورقمها]</p></div>\n'
     b = band(ABOUT, REQ, 'من نحن', 'رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.')
     b += '''<section class="wrap gap">
-<div class="in" style="display: flex; justify-content: center">
+<div class="in" style="display: flex; justify-content: flex-start">
 <p class="serif" style="margin: 0; font-size: clamp(21px,2.3vw,31px); line-height: 1.8; max-width: 900px; text-align: start">أغلب من يطلب تقييمًا يقف أمام قرار كبير: بيع أو شراء أو تمويل أو قسمة بين ورثة. دورنا أن نعطيه قيمة مبنية على معاينة وبيانات سوق، ونشرح له كيف وصلنا إليها.</p>
 </div>
 </section>
@@ -519,14 +519,7 @@ def about():
 
 <section id="licence" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
-%s<div style="width: 100%%; max-width: 860px; align-self: center; border-bottom: 1px solid #D9DDDB">
-%s</div>
-</div>
-</section>
-
-<section id="team" class="wrap gap" style="background: #FFFFFF; padding-top: 0">
-<div class="in stack">
-%s<div class="g3" style="gap: 20px">
+%s<div style="width: 100%%; max-width: 860px; align-self: flex-start; border-bottom: 1px solid #D9DDDB">
 %s</div>
 </div>
 </section>
@@ -540,7 +533,7 @@ def about():
        meth('أسلوب السوق', 'نقارن العقار بعقارات مشابهة بيعت أو عُرضت حديثًا، ونعدّل الفروق بينها.', 'يناسب الأراضي والعقارات السكنية') + meth('أسلوب الدخل', 'نحسب القيمة من الدخل الذي يحقّقه العقار أو يمكن أن يحقّقه.', 'يناسب العقارات المؤجَّرة والتجارية') + meth('أسلوب التكلفة', 'نحسب تكلفة إنشاء مبنى مماثل اليوم، ونطرح منها الإهلاك، ونضيف قيمة الأرض.', 'يناسب المباني الجديدة والخاصة'),
        head('التراخيص والاعتمادات'),
        rowkv('ترخيص الهيئة السعودية للمقيّمين المعتمدين', '[رقم الترخيص]') + rowkv('فرع التقييم', 'العقار') + rowkv('السجل التجاري', '[رقم السجل]') + rowkv('العنوان', '[العنوان]'),
-       head('فريق التقييم'), person * 3, numbers())
+       numbers())
     return b + cta_panel(mint=True) + '</main>\n' + footer(ABOUT) + mbar(REQ)
 
 

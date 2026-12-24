@@ -11,7 +11,7 @@
     if (!el.matches(grids) && !el.querySelector(grids) && !el.closest('.rv')) items.push(el);
   });
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
 
