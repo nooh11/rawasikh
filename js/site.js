@@ -15,7 +15,7 @@
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) return;
-  var grids = '.g4,.g3,.g6,.svc,.steps';
+  var grids = '.g4,.g3,.svc,.steps';
   var items = [];
   document.querySelectorAll('main ' + grids).forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (el, i) { el.style.setProperty('--i', i % 4); items.push(el); });
