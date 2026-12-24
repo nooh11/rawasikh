@@ -121,6 +121,7 @@ details[open] .pm{transform:rotate(45deg)}
 .scard p{margin:0;font-size:17px}
 .scard .kinds{display:flex;flex-wrap:wrap;gap:8px;color:#271A34}
 .scard .btn{margin-top:auto;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.pcs{gap:20px}.pc .h3{margin-top:8px}
 @view-transition{navigation:auto}
 .vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
@@ -142,6 +143,7 @@ details[open] .pm{transform:rotate(45deg)}
 .rv .ln{clip-path:inset(0 -8px 100% -8px)}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
+@media(max-width:700px){.pcs{grid-template-columns:minmax(0,1fr);gap:12px}.pc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px;align-items:center;padding:16px 18px;border-radius:20px}.pc .ico{grid-row:1/3;width:52px;height:52px}.pc .ico svg{width:32px;height:32px}.pc .h3{margin:0;font-size:18px;align-self:end}.pc .txt{font-size:15px;line-height:1.6;align-self:start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv,.steps>.rv{opacity:1;transform:none;transition:none}.live *{animation:none!important}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
@@ -312,7 +314,7 @@ PURPOSES = [
 
 def purposes(card_bg):
     icons = [IC_SALE, IC_LOAN, IC_SPLIT, IC_BOOKS]
-    return ''.join('<div class="card" style="background: %s">%s<h3 class="h3" style="margin-top: 8px">%s</h3><p class="txt">%s</p></div>\n' % (card_bg, icons[n], t, d) for n, (t, d) in enumerate(PURPOSES))
+    return ''.join('<div class="card pc" style="background: %s">%s<h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (card_bg, icons[n], t, d) for n, (t, d) in enumerate(PURPOSES))
 
 
 MOCK_ROW = '<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid #D9DDDB; font-size: 15px"><span style="color: #3A354C">%s</span><span style="width: %dpx; height: 10px; border-radius: 5px; background: #CBE5E2"></span></div>\n'
@@ -395,7 +397,7 @@ def home():
 
     b += '''<section id="when" class="wrap gap">
 <div class="in stack">
-%s<div class="g4" style="gap: 20px">
+%s<div class="g4 pcs">
 %s</div>
 </div>
 </section>
@@ -515,7 +517,7 @@ def services():
 
     b += '''<section id="purposes" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
-%s<div class="g4" style="gap: 20px">
+%s<div class="g4 pcs">
 %s</div>
 </div>
 </section>
