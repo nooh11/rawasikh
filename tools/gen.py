@@ -66,7 +66,8 @@ details[open] .pm{transform:rotate(45deg)}
 .hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
 .hl{background:#8DC2B8;color:#271A34;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
 .hero-art{position:relative;min-height:440px}
-.glass{position:absolute;inset:-8% -6%;width:112%;height:116%;object-fit:cover;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(to right,transparent 2%,#000 30%,#000 68%,transparent 98%),linear-gradient(to bottom,transparent 2%,#000 24%,#000 78%,transparent 98%);mask-image:linear-gradient(to right,transparent 2%,#000 30%,#000 68%,transparent 98%),linear-gradient(to bottom,transparent 2%,#000 24%,#000 78%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect;animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
+.pat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:.75;-webkit-mask-image:linear-gradient(to right,#000 30%,transparent 96%),linear-gradient(to bottom,#000 38%,transparent 64%);mask-image:linear-gradient(to right,#000 30%,transparent 96%),linear-gradient(to bottom,#000 38%,transparent 64%);-webkit-mask-composite:source-in;mask-composite:intersect;animation:bldg 1.4s .1s cubic-bezier(.22,.8,.2,1) both}
+.dia{position:absolute;left:0;bottom:clamp(24px,4vw,56px);width:min(62%,360px);height:auto;animation:rise 1s .45s cubic-bezier(.22,.8,.2,1) both}
 .tri{position:absolute;display:block;animation:tri 1.1s cubic-bezier(.22,.8,.2,1) both}
 .t1{inset:10% 2% 0 8%;background:#8DC2B8;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .t2{width:24%;aspect-ratio:1;top:12%;left:0;background:#4F747A;clip-path:polygon(0 0,100% 0,0 100%);animation-delay:.15s}
@@ -103,7 +104,7 @@ details[open] .pm{transform:rotate(45deg)}
 .foot{padding-bottom:104px!important}}
 @media(max-width:520px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.glass{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv{opacity:1;transform:none;transition:none}.hero-txt>*,.pat,.dia{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -334,14 +335,15 @@ def home():
 <div style="font-size: 15px; color: #F6F8F7; background: rgba(39,26,52,.5); border-radius: 999px; padding: 9px 22px; max-width: 100%%; box-sizing: border-box">%s</div>
 </div>
 <div class="hero-art" aria-hidden="true">
-<img class="glass" src="%s" alt="" width="1100" height="1400">
+<img class="pat" src="assets/pattern-slants.webp" alt="" width="940" height="1240">
+<img class="dia" src="assets/pattern-diamonds.webp" alt="" width="846" height="406">
 </div>
 </div>
 </section>
 </div>
 <main class="vt-main">
 
-''' % (SLANT, LIC, GLASS)
+''' % (SLANT, LIC)
 
     b += '''<section id="when" class="wrap gap">
 <div class="in stack">
