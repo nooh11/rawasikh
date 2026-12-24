@@ -126,19 +126,24 @@ details[open] .pm{transform:rotate(45deg)}
 .scard .kinds{display:flex;flex-wrap:wrap;gap:8px;color:#271A34}
 .scard .btn{margin-top:auto;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
 .pcs{gap:20px}.pc .h3{margin-top:8px}
-.vals{display:flex;gap:16px;height:clamp(400px,34vw,480px)}
-.vp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:28px;background:#271A34;color:#F6F8F7;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.2vw,34px);box-sizing:border-box;transition:flex-grow .7s cubic-bezier(.22,.8,.2,1)}
-.vp.open{flex-grow:2.5}
-.vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(39,26,52,.95) 10%,rgba(39,26,52,.6) 46%,rgba(39,26,52,.06));transition:background-color .5s}
-.vp:not(.open)::before{background-color:rgba(39,26,52,.42)}
-.vp h3{position:relative;z-index:2;margin:0;font-size:clamp(30px,3.3vw,46px);line-height:1.35}
-.vp button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:start;white-space:nowrap}
-.vp button::after{content:"";position:absolute;inset:-600px -60px -300px}
-.vp button:focus-visible{outline:3px solid #8DC2B8;outline-offset:6px;border-radius:6px}
-.vp-t{position:relative;z-index:2;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.22,.8,.2,1),opacity .3s}
-.vp-t p{overflow:hidden;min-height:0;margin:0;width:min(440px,36vw);font-size:clamp(16px,1.3vw,18px);color:#E8EAE9}
-.vp.open .vp-t{grid-template-rows:1fr;opacity:1;transition-delay:.12s,.3s}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.vr ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vr li{position:relative;padding:18px 24px 18px 0;padding-inline:24px 0;border-inline-start:4px solid #DDE5E3;transition:border-color .35s}
+.vr li.sel{border-color:#8DC2B8}
+.vr h3{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.4;color:#716C7C;transition:color .35s}.vr li.sel h3{color:#271A34}
+.vr button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:start}
+.vr button::after{content:"";position:absolute;inset:0}
+.vr button:focus-visible{outline:3px solid #5FA093;outline-offset:6px;border-radius:6px}
+.vr li p{margin:4px 0 0;font-size:clamp(16px,1.3vw,18px);color:#3A354C;max-width:440px}
+.vr-s{border-radius:32px;padding:clamp(18px,4vw,52px);background:''' + GRAD + '''}
+.vr-p{background:#FFFFFF;border-radius:18px;padding:clamp(16px,2.2vw,30px);display:grid;gap:14px;max-width:470px;margin:0 auto;box-sizing:border-box;font-size:14px;line-height:1.6}
+.vr-h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:17px}.vr-h img{height:38px;width:auto;display:block}
+.vr-z{border-radius:12px;padding:14px;border:2px solid transparent;background:#F6F8F7;opacity:.42;transition:opacity .4s,transform .4s,border-color .4s,background-color .4s}
+.vr-z.sel{opacity:1;border-color:#8DC2B8;background:#EEF6F4;transform:scale(1.035)}
+.vr-c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vr-c span{background:#FFFFFF;border-radius:8px;padding:5px 2px;text-align:center;font-size:13px;white-space:nowrap}
+.vr-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vr-2 small{display:block;font-size:13px;margin-bottom:4px}.vr-2 img{width:100%;height:76px;object-fit:cover;border-radius:8px;display:block}
+.vr-b{height:76px;display:flex;align-items:flex-end;gap:7px}.vr-b i{flex:1;background:#8DC2B8;border-radius:4px 4px 0 0}.vr-b i:nth-child(3){background:#271A34}
+.vr-v{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:16px}.vr-v span:last-child{background:#271A34;color:#FFFFFF;border-radius:8px;padding:5px 14px;white-space:nowrap}
 @view-transition{navigation:auto}
 .vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
@@ -161,8 +166,8 @@ details[open] .pm{transform:rotate(45deg)}
 @media(max-width:520px){.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
 @media(max-width:700px){.pcs{grid-template-columns:minmax(0,1fr);gap:12px}.pc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px;align-items:center;padding:16px 18px;border-radius:20px}.pc .ico{grid-row:1/3;width:52px;height:52px}.pc .ico svg{width:32px;height:32px}.pc .h3{margin:0;font-size:18px;align-self:end}.pc .txt{font-size:15px;line-height:1.6;align-self:start}}
-@media(max-width:900px){.vals{flex-direction:column;height:auto;gap:14px}.vp{flex:none;min-height:240px;border-radius:24px;padding:22px}.vp:not(.open)::before{background-color:transparent}.vp-t,.vp.open .vp-t{grid-template-rows:1fr;opacity:1}.vp-t p{width:auto;max-width:520px}.vp button{cursor:default}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv,.steps>.rv{opacity:1;transform:none;transition:none}.vp,.vp-t{transition:none!important}.live *,.mq-t{animation:none!important}.mq{overflow-x:auto}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:760px){.vr{grid-template-columns:minmax(0,1fr)}.vr-s{order:-1;border-radius:24px}.vr li{padding-block:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv,.steps>.rv{opacity:1;transform:none;transition:none}.vr *{transition:none!important}.live *,.mq-t{animation:none!important}.mq{overflow-x:auto}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
@@ -385,18 +390,25 @@ return {};
 
 
 # ---------------------------------------------------------------- home
-# the three values, each on a villa photo from the identity file; the open panel shows its text
-VALUES = {'الثبات': (1, 47), 'الموثوقية': (2, 52), 'الدقة': (3, 22)}
-
-
+# the three values beside a sample report: the chosen value lights the part of the report that proves it
 def val(t, d):
-    n, x = VALUES[t]
-    return '''<div class="vp%s">
-<img src="assets/value-%d.webp" alt="" width="1100" height="721" loading="lazy" style="object-position: %d%% center">
-<h3 class="serif"><button type="button" aria-expanded="%s">%s</button></h3>
-<div class="vp-t"><p>%s</p></div>
+    first = t == 'الثبات'
+    return '''<li%s><h3><button type="button" aria-pressed="%s">%s</button></h3><p>%s</p></li>
+''' % (' class="sel"' if first else '', 'true' if first else 'false', t, d)
+
+
+def values(items):
+    return '''<div class="vr" data-live>
+<ul>
+%s</ul>
+<div class="vr-s" aria-hidden="true"><div class="vr-p">
+<div class="vr-h"><span>تقرير تقييم عقاري</span><img src="/_blob/77c06de5c83f44086a653978dd0e9367" alt=""></div>
+<div class="vr-z sel"><div class="vr-c"><span>بيانات العقار</span><span>المعاينة</span><span>تحليل السوق</span><span>الأسلوب</span><span>القيمة</span><span>الافتراضات</span></div></div>
+<div class="vr-z"><div class="vr-2"><div><small>المعاينة</small><img src="assets/report-villa.webp" alt="" width="560" height="279" loading="lazy"></div><div><small>بيانات السوق</small><div class="vr-b"><i style="height: 52%%"></i><i style="height: 74%%"></i><i style="height: 66%%"></i><i style="height: 88%%"></i><i style="height: 60%%"></i></div></div></div></div>
+<div class="vr-z"><div class="vr-v"><span>القيمة السوقية</span><span>[القيمة] ريال</span></div></div>
+</div></div>
 </div>
-''' % (' open' if n == 1 else '', n, x, 'true' if n == 1 else 'false', t, d)
+''' % ''.join(val(t, d) for t, d in items)
 
 
 def home():
@@ -461,13 +473,11 @@ def home():
     b += '''<section id="about" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack" style="gap: clamp(44px,5.4vw,76px)">
 <p class="serif" style="margin: 0; font-size: clamp(22px,2.5vw,34px); line-height: 1.7; max-width: 880px; text-align: start">رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.</p>
-<div class="vals">
-%s</div>
-<a href="%s" style="align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
+%s<a href="%s" style="align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
 </div>
 </section>
 
-''' % (val('الثبات', 'منهجية واحدة موثّقة في كل تقرير، مهما كان حجم العقار.') + val('الموثوقية', 'رأي مهني مستقل يستند إلى بيانات السوق والمعاينة الفعلية.') + val('الدقة', 'قياس وتحليل يحدّدان القيمة كما هي، بلا مبالغة ولا تقدير عام.'), ABOUT)
+''' % (values([('الثبات', 'منهجية واحدة موثّقة في كل تقرير، مهما كان حجم العقار.'), ('الموثوقية', 'رأي مهني مستقل يستند إلى بيانات السوق والمعاينة الفعلية.'), ('الدقة', 'قياس وتحليل يحدّدان القيمة كما هي، بلا مبالغة ولا تقدير عام.')]), ABOUT)
 
     b += '''<section class="wrap gap">
 <div class="stack" style="gap: clamp(56px,7vw,96px)">
@@ -577,9 +587,7 @@ def about():
 
 <section id="values" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
-%s<div class="vals">
-%s</div>
-</div>
+%s%s</div>
 </section>
 
 <section id="methods" class="wrap gap">
@@ -600,7 +608,7 @@ def about():
 %s</section>
 
 ''' % (head('قيمنا'),
-       val('الثبات', 'منهجية واحدة موثّقة في كل تقرير، مهما كان حجم العقار. ما نطبّقه على برج تجاري نطبّقه على شقة.') + val('الموثوقية', 'رأي مهني مستقل يستند إلى بيانات السوق والمعاينة الفعلية، ولا يتأثر بالقيمة التي يتمناها أي طرف.') + val('الدقة', 'قياس وتحليل يحدّدان القيمة كما هي، بلا مبالغة ولا تقدير عام. وكل رقم في التقرير له مصدر.'),
+       values([('الثبات', 'منهجية واحدة موثّقة في كل تقرير، مهما كان حجم العقار. ما نطبّقه على برج تجاري نطبّقه على شقة.'), ('الموثوقية', 'رأي مهني مستقل يستند إلى بيانات السوق والمعاينة الفعلية، ولا يتأثر بالقيمة التي يتمناها أي طرف.'), ('الدقة', 'قياس وتحليل يحدّدان القيمة كما هي، بلا مبالغة ولا تقدير عام. وكل رقم في التقرير له مصدر.')]),
        head('أساليب التقييم', 'نختار الأسلوب بحسب نوع العقار والغرض، ونذكره في التقرير.'),
        meth('أسلوب السوق', 'نقارن العقار بعقارات مشابهة بيعت أو عُرضت حديثًا، ونعدّل الفروق بينها.', 'يناسب الأراضي والعقارات السكنية') + meth('أسلوب الدخل', 'نحسب القيمة من الدخل الذي يحقّقه العقار أو يمكن أن يحقّقه.', 'يناسب العقارات المؤجَّرة والتجارية') + meth('أسلوب التكلفة', 'نحسب تكلفة إنشاء مبنى مماثل اليوم، ونطرح منها الإهلاك، ونضيف قيمة الأرض.', 'يناسب المباني الجديدة والخاصة'),
        head('التراخيص والاعتمادات'),

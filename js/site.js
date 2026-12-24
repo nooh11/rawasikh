@@ -82,18 +82,27 @@
   rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
 })();
 
-// Values: the panel under the mouse, focus or tap opens and the others narrow.
-document.querySelectorAll('.vals').forEach(function (box) {
-  var all = Array.prototype.slice.call(box.children);
-  all.forEach(function (el) {
-    var open = function () {
-      all.forEach(function (o) {
-        o.classList.toggle('open', o === el);
-        o.querySelector('button').setAttribute('aria-expanded', String(o === el));
-      });
-    };
-    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(); });
-    el.addEventListener('focusin', open);
-    el.addEventListener('click', open);
+// Values: the chosen one lights its part of the report. They take turns while on screen,
+// wait under the mouse or focus, and stop for good once the visitor picks one.
+document.querySelectorAll('.vr').forEach(function (box) {
+  var rows = Array.prototype.slice.call(box.querySelectorAll('li')), zones = box.querySelectorAll('.vr-z');
+  var now = 0, held = window.matchMedia('(prefers-reduced-motion: reduce)').matches, over = false;
+  var show = function (n) {
+    now = n;
+    rows.forEach(function (row, i) {
+      row.classList.toggle('sel', i === n);
+      zones[i].classList.toggle('sel', i === n);
+      row.querySelector('button').setAttribute('aria-pressed', String(i === n));
+    });
+  };
+  rows.forEach(function (row, i) {
+    row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(i); });
+    row.addEventListener('focusin', function () { show(i); });
+    row.addEventListener('click', function () { held = true; show(i); });
   });
+  box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; });
+  box.addEventListener('pointerleave', function () { over = false; });
+  setInterval(function () {
+    if (!held && !over && box.classList.contains('live') && !box.contains(document.activeElement)) show((now + 1) % rows.length);
+  }, 3600);
 });
