@@ -16,6 +16,7 @@ CSS = '''
 @font-face{font-family:"Thmanyah Sans";font-weight:500;font-display:swap;src:url(/_blob/e6a00d7c26175acecd40cf93bcbc7784) format("woff2")}
 @font-face{font-family:"Thmanyah Sans";font-weight:700;font-display:swap;src:url(/_blob/135146db2b4396a046d17b27f487cf85) format("woff2")}
 html{scroll-behavior:smooth}
+p{text-wrap:pretty}p.serif{text-wrap:balance}
 body{margin:0;background:#F6F8F7}
 a{color:#271A34;text-decoration:none}a:hover{color:#3A354C}
 a:focus-visible{outline:3px solid #8DC2B8;outline-offset:3px}
@@ -125,6 +126,15 @@ details[open] .pm{transform:rotate(45deg)}
 .scard .kinds{display:flex;flex-wrap:wrap;gap:8px;color:#271A34}
 .scard .btn{margin-top:auto;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
 .pcs{gap:20px}.pc .h3{margin-top:8px}
+.vals{border-bottom:1px solid #D9DDDB}
+.val{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 220px;gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,3vw,42px);border-top:1px solid #D9DDDB}
+.val h3{margin:0;font-size:clamp(32px,4vw,54px);line-height:1.35}
+.val p{margin:0;font-size:clamp(17px,1.35vw,19px);color:#3A354C;max-width:480px}
+.val svg{display:block;width:100%;height:auto;fill:none;stroke:#271A34;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.val .m{stroke:#5FA093;stroke-width:4}.val .f{fill:#8DC2B8;stroke-width:2}
+.val .dr{stroke-dasharray:1 1.2}.val.rv .dr{stroke-dashoffset:1.1}.val.rv.on .dr{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s .35s cubic-bezier(.45,0,.25,1)}.val.rv.on .late{transition-delay:1.2s}
+.val .up{transform-origin:0 85px}.val.rv .up{transform:scaleY(0)}.val.rv.on .up{transform:none;transition:transform 1s .5s cubic-bezier(.22,.8,.2,1)}
+.val.rv .slide{transform:translateX(90px)}.val.rv.on .slide{transform:none;transition:transform 1.3s .4s cubic-bezier(.3,1.35,.5,1)}
 @view-transition{navigation:auto}
 .vt-logo{view-transition-name:logo}.vt-cta{view-transition-name:cta}.vt-title{view-transition-name:title}.vt-main{view-transition-name:main}
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
@@ -147,6 +157,7 @@ details[open] .pm{transform:rotate(45deg)}
 @media(max-width:520px){.ctas a{flex:1 1 100%}.g4{grid-template-columns:minmax(0,1fr)}.g4.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svci .num{width:54px;height:54px;font-size:22px}.svci .en{display:block;margin:0;text-align:right}}
 @media(max-width:700px){.pcs{grid-template-columns:minmax(0,1fr);gap:12px}.pc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 16px;align-items:center;padding:16px 18px;border-radius:20px}.pc .ico{grid-row:1/3;width:52px;height:52px}.pc .ico svg{width:32px;height:32px}.pc .h3{margin:0;font-size:18px;align-self:end}.pc .txt{font-size:15px;line-height:1.6;align-self:start}}
+@media(max-width:700px){.val{grid-template-columns:minmax(0,1fr) 128px;gap:10px 20px;padding-block:24px}.val svg{order:1}.val p{order:2;grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.cell,.svci .num{transition:none}.rv,.steps>.rv{opacity:1;transform:none;transition:none}.live *,.mq-t{animation:none!important}.mq{overflow-x:auto}.hero-txt>*{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 '''
 
@@ -371,12 +382,26 @@ return {};
 
 
 # ---------------------------------------------------------------- home
+# the three values: one word, one line of proof, one drawing that shows it
+VAL_ART = {
+    # one baseline under a villa, a block and a tower: the same method whatever the size
+    'الثبات': '<g class="up"><path d="M160 84V58l20-16 20 16v26M175 84V69h10v15"></path><path d="M92 84V36h38v48M103 48h16M103 60h16M103 72h16"></path><path d="M26 84V10h34v74M36 24h14M36 38h14M36 52h14M36 66h14"></path></g><path class="dr m" pathLength="1" d="M214 87H6"></path>',
+    # market data and the site visit meet in one opinion
+    'الموثوقية': '<circle cx="206" cy="20" r="6"></circle><circle cx="206" cy="76" r="6"></circle><path class="dr" pathLength="1" d="M200 20C150 20 158 48 112 48H68"></path><path class="dr" pathLength="1" d="M200 76C150 76 158 48 112 48"></path><circle cx="40" cy="48" r="28"></circle><path class="dr m late" pathLength="1" d="M28 49l9 9 16-18"></path>',
+    # a ruler, and a marker that settles on one exact line
+    'الدقة': '<path d="M6 72h208"></path><path d="M10 72v-24M20 72v-12M30 72v-12M40 72v-12M50 72v-12M60 72v-24M70 72v-12M80 72v-12M90 72v-12M100 72v-12M110 72v-24M120 72v-12M130 72v-12M140 72v-12M150 72v-12M160 72v-24M170 72v-12M180 72v-12M190 72v-12M200 72v-12M210 72v-24"></path><g class="slide"><path class="m" d="M110 86V24"></path><path class="m f" d="M110 6l9 9-9 9-9-9z"></path></g>',
+}
+
+
+def val(t, d):
+    return '<div class="val"><h3 class="serif">%s</h3><p>%s</p><svg aria-hidden="true" viewBox="0 0 220 96">%s</svg></div>\n' % (t, d, VAL_ART[t])
+
+
 def home():
     cell = 'box-sizing: border-box; border-radius: 24px; padding: clamp(28px,3vw,44px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px'
     ct = lambda t, d, c: '<span style="display: flex; flex-direction: column; gap: 8px"><span class="serif" style="font-size: clamp(22px,2.2vw,30px); line-height: 1.4">%s</span><span style="font-size: 17px; color: %s; max-width: 440px">%s</span></span>' % (t, c, d)
     step = lambda n, ic, t, d: '<li style="--n: %d">%s%s<div class="tx"><h3 class="h3">%s</h3><p class="txt">%s</p></div></li>\n' % (n, ic, '<span class="ln" aria-hidden="true"><b></b></span>' if n < 3 else '', t, d)
     promise = lambda t: '<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px"><span style="flex: none; margin-top: 4px">%s</span><span>%s</span></li>\n' % (DIAMOND, t)
-    val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
     slot = '<div data-picture-slot="contain" style="flex: none; width: clamp(150px,15vw,200px); height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
     b = '<div class="hw" style="background: %s">\n%s' % (GRAD, header(HOME, '#request'))
     b += '''<section id="top" class="wrap onDark">
@@ -444,7 +469,7 @@ def home():
     b += '''<section id="about" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack" style="gap: clamp(44px,5.4vw,76px)">
 <p class="serif" style="margin: 0; font-size: clamp(22px,2.5vw,34px); line-height: 1.7; max-width: 880px; text-align: start">رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.</p>
-<div class="g3" style="gap: 36px 48px">
+<div class="vals">
 %s</div>
 <a href="%s" style="align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
 </div>
@@ -549,7 +574,6 @@ def services():
 
 # ---------------------------------------------------------------- about
 def about():
-    val = lambda t, d: '<div class="card" style="background: #F6F8F7">%s<h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (DIAMOND, t, d)
     meth = lambda t, d, f: '<div class="card" style="background: #FFFFFF"><h3 class="h3">%s</h3><p class="txt">%s</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 500; border-top: 1px solid #D9DDDB; padding-top: 14px">%s</p></div>\n' % (t, d, f)
     rowkv = lambda k, v: '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-top: 1px solid #D9DDDB; font-size: 17px"><span style="color: #3A354C">%s</span><span style="font-weight: 700">%s</span></div>\n' % (k, v)
     b = band(ABOUT, REQ, 'من نحن', 'رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.')
@@ -561,7 +585,7 @@ def about():
 
 <section id="values" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
-%s<div class="g3" style="gap: 20px">
+%s<div class="vals">
 %s</div>
 </div>
 </section>
