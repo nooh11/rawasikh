@@ -84,17 +84,34 @@
 
 // Values: the chosen one lights its part of the report. They take turns while on screen,
 // wait under the mouse or focus, and stop for good once the visitor picks one.
+// Phones show plain panels, so the words are buttons on wider screens only.
 document.querySelectorAll('.vr').forEach(function (box) {
   var rows = Array.prototype.slice.call(box.querySelectorAll('li')), zones = box.querySelectorAll('.vr-z');
+  var wide = window.matchMedia('(min-width: 761px)');
   var now = 0, held = window.matchMedia('(prefers-reduced-motion: reduce)').matches, over = false;
   var show = function (n) {
     now = n;
     rows.forEach(function (row, i) {
       row.classList.toggle('sel', i === n);
       zones[i].classList.toggle('sel', i === n);
-      row.querySelector('button').setAttribute('aria-pressed', String(i === n));
+      var b = row.querySelector('button');
+      if (b) b.setAttribute('aria-pressed', String(i === n));
     });
   };
+  var dress = function () {
+    rows.forEach(function (row) {
+      var h = row.querySelector('h3'), word = h.textContent;
+      h.textContent = '';
+      if (!wide.matches) { h.textContent = word; return; }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = word;
+      h.appendChild(b);
+    });
+    show(now);
+  };
+  dress();
+  wide.addEventListener('change', dress);
   rows.forEach(function (row, i) {
     row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(i); });
     row.addEventListener('focusin', function () { show(i); });
@@ -103,6 +120,6 @@ document.querySelectorAll('.vr').forEach(function (box) {
   box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; });
   box.addEventListener('pointerleave', function () { over = false; });
   setInterval(function () {
-    if (!held && !over && box.classList.contains('live') && !box.contains(document.activeElement)) show((now + 1) % rows.length);
+    if (wide.matches && !held && !over && box.classList.contains('live') && !box.contains(document.activeElement)) show((now + 1) % rows.length);
   }, 3600);
 });
