@@ -32,8 +32,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-vi
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 details[open] .pm{transform:rotate(45deg)}
 .serif{font-family:"Thmanyah Sans",sans-serif;font-weight:700}
-.h2{margin:0;font-size:clamp(28px,3.4vw,46px);line-height:1.35;text-align:center}
-.sub{margin:12px auto 0;font-size:clamp(16px,1.35vw,19px);color:#3A354C;text-align:center;max-width:600px}
+.h2{margin:0;font-size:clamp(28px,3.4vw,46px);line-height:1.35;text-align:start}
+[style*="text-align: center"] .h2{text-align:center}
+.sub{margin:12px 0 0;font-size:clamp(16px,1.35vw,19px);color:#3A354C;text-align:start;max-width:600px}
 .h3{margin:0;font-size:clamp(20px,1.7vw,23px);font-weight:700;line-height:1.5}
 .txt{margin:0;font-size:16.5px;color:#3A354C}
 .card{box-sizing:border-box;border-radius:24px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:12px}
@@ -82,7 +83,7 @@ details[open] .pm{transform:rotate(45deg)}
 .svci .num{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#271A34;color:#F6F8F7;font-weight:700;font-size:26px;line-height:1;transition:background .3s,color .3s,transform .3s cubic-bezier(.22,.8,.2,1)}
 .svci:hover .num{background:#8DC2B8;color:#271A34;transform:translateY(-4px)}
 .svci .t{display:block;font-weight:700;font-size:clamp(20px,2vw,27px);line-height:1.45}
-.svci .en{font-size:.62em;font-weight:700;letter-spacing:.08em;color:#4F747A;margin-inline:10px;white-space:nowrap;display:inline-block}
+.svci .en{font-size:.62em;font-weight:700;letter-spacing:.08em;color:#4F747A;margin:0;white-space:nowrap;display:block;text-align:right}
 .svci .d{display:block;font-size:16.5px;color:#3A354C;margin-top:2px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.8,.2,1),transform .8s cubic-bezier(.22,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .rv.in{opacity:1;transform:none}
@@ -96,7 +97,7 @@ details[open] .pm{transform:rotate(45deg)}
 @keyframes vtin{from{opacity:0;transform:translateY(34px)}}
 .mbar{display:none}
 @media(max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:380px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
+@media(max-width:900px){.g3,.g2,.split,.split7,.srow,.hero,.svc{grid-template-columns:minmax(0,1fr)}.svci:nth-child(even){margin-top:0}.hero{min-height:0}.hero-txt{padding-bottom:8px}.hero-art{min-height:220px}.srow .btn{text-align:center}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
 .nav,.hcta{display:none!important}.mnav{display:block}
 .mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}
@@ -144,7 +145,7 @@ def header(cur, cta_href):
 def band(cur, cta_href, title, sub):
     return '''<div id="top" style="background: %s">
 %s<section class="wrap onDark" style="padding-block: clamp(48px,6vw,84px) clamp(56px,7vw,100px)">
-<div class="in" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; color: #F6F8F7">
+<div class="in" style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 20px; color: #F6F8F7">
 <h1 class="serif vt-title" style="margin: 0; font-size: clamp(32px,4.4vw,60px); line-height: 1.35; max-width: 860px">%s</h1>
 %s
 <p style="margin: 0; font-size: clamp(17px,1.45vw,20px); color: #E8EAE9; max-width: 640px">%s</p>
@@ -215,7 +216,7 @@ def form(bg, notes=False):
 <label style="%s">الاسم<input name="name" type="text" autocomplete="name" required style="%s"></label>
 <label style="%s">رقم الجوال<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" required style="%s; text-align: right"></label>
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
-<label style="flex: 1 1 160px; %s">نوع العقار<select name="type" style="%s"><option>سكني</option><option>تجاري</option><option>أرض</option><option>غير ذلك</option></select></label>
+<label style="flex: 1 1 160px; %s">نوع العقار<select name="type" style="%s"><option>سكني</option><option>تجاري</option><option>صناعي</option><option>أرض</option><option>غير ذلك</option></select></label>
 <label style="flex: 1 1 160px; %s">الغرض<select name="purpose" style="%s"><option>بيع أو شراء</option><option>تمويل</option><option>تقسيم تركة</option><option>قوائم مالية</option><option>غير ذلك</option></select></label>
 </div>
 <label style="%s">المدينة والحي<input name="city" type="text" style="%s"></label>
@@ -229,7 +230,7 @@ def cta_panel(mint=False):
     bg, fg, soft, small = (('#A7D0CA', '#271A34', '#271A34', '#271A34') if mint else (GRAD2, '#F6F8F7', '#E8EAE9', '#CBE5E2'))
     btn = 'background: #271A34; color: #F6F8F7' if mint else 'background: #8DC2B8; color: #271A34'
     return '''<section class="wrap gap">
-<div class="in%s" style="background: %s; color: %s; border-radius: 32px; box-sizing: border-box; text-align: center; padding: clamp(40px,6vw,84px) clamp(24px,5vw,72px); display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div class="in%s" style="background: %s; color: %s; border-radius: 32px; box-sizing: border-box; text-align: start; padding: clamp(40px,6vw,84px) clamp(24px,5vw,72px); display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
 <h2 class="serif h2" style="max-width: 720px">أرسل بيانات عقارك ونرسل لك عرض السعر</h2>
 <p style="margin: 0; font-size: 18px; color: %s; max-width: 520px">نتواصل معك خلال [المدة] وقت الدوام. لا التزام عليك قبل موافقتك على العرض.</p>
 <a class="btn" href="%s" style="%s; padding: 17px 40px; border-radius: 999px; font-weight: 700; font-size: 17px; margin-top: 6px">اطلب عرض السعر</a>
@@ -318,7 +319,7 @@ def home():
     ct = lambda t, d, c: '<span style="display: flex; flex-direction: column; gap: 8px"><span class="serif" style="font-size: clamp(22px,2.2vw,30px); line-height: 1.4">%s</span><span style="font-size: 17px; color: %s; max-width: 440px">%s</span></span>' % (t, c, d)
     step = lambda n, t, d: '<div style="display: flex; flex-direction: column; gap: 10px"><div class="serif" style="font-size: 60px; line-height: 1; color: #8DC2B8">%d</div><div style="height: 2px; background: #271A34; margin: 12px 0 8px"></div><h3 class="h3">%s</h3><p class="txt">%s</p></div>\n' % (n, t, d)
     promise = lambda t: '<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px"><span style="flex: none; margin-top: 4px">%s</span><span>%s</span></li>\n' % (DIAMOND, t)
-    val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
+    val = lambda t, d: '<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 12px">%s<h3 class="h3">%s</h3><p class="txt" style="max-width: 320px">%s</p></div>\n' % (DIAMOND, t, d)
     slot = '<div data-picture-slot="contain" style="height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
     b = '<div style="background: %s; overflow: hidden">\n%s' % (GRAD, header(HOME, '#request'))
     b += '''<section id="top" class="wrap onDark">
@@ -335,14 +336,13 @@ def home():
 </div>
 <div class="hero-art" aria-hidden="true">
 <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
-<img class="bldg" src="%s" alt="" width="941" height="1370">
 </div>
 </div>
 </section>
 </div>
 <main class="vt-main">
 
-''' % (SLANT, LIC, BLDG)
+''' % (SLANT, LIC)
 
     b += '''<section id="when" class="wrap gap">
 <div class="in stack">
@@ -358,7 +358,7 @@ def home():
 <div class="in">
 <div class="svcp">
 <img class="wm" src="%s" alt="">
-<h2 class="serif h2" style="text-align: start; position: relative">خدماتنا</h2>
+<h2 class="serif h2" style="position: relative">خدماتنا</h2>
 <div class="svc">
 %s</div>
 <a href="%s" style="position: relative; align-self: flex-start; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تفاصيل الخدمات</a>
@@ -366,7 +366,7 @@ def home():
 </div>
 </section>
 
-''' % (LOGO, svc('01', 'العقارات السكنية', 'RESIDENTIAL', 'الفلل والشقق والأدوار والعمائر السكنية') + svc('02', 'العقارات التجارية', 'COMMERCIAL', 'المحلات والمكاتب والمجمعات والمستودعات') + svc('03', 'الأراضي', 'LAND', 'الأراضي السكنية والتجارية والخام') + svc('04', 'تقرير التقييم', 'THE REPORT', 'محتوى التقرير وما تستلمه'), SERV)
+''' % (LOGO, svc('01', 'التقييم العقاري', 'REAL ESTATE VALUATION', 'العقارات السكنية والتجارية والأراضي') + svc('02', 'التقييم الصناعي', 'INDUSTRIAL VALUATION', 'المصانع والمستودعات والأراضي الصناعية') + svc('03', 'الدراسات العقارية', 'STUDIES', 'دراسات السوق والجدوى وأفضل استخدام للأرض') + svc('04', 'الاستشارات العقارية', 'ADVISORY', 'رأي مهني قبل البيع أو الشراء أو التطوير'), SERV)
 
     b += '''<section id="process" class="wrap gap">
 <div class="in stack">
@@ -390,7 +390,7 @@ def home():
 
     b += '''<section id="about" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack" style="gap: clamp(44px,5.4vw,76px)">
-<p class="serif" style="margin: 0; font-size: clamp(22px,2.5vw,34px); line-height: 1.7; max-width: 880px; text-align: center; align-self: center">رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.</p>
+<p class="serif" style="margin: 0; font-size: clamp(22px,2.5vw,34px); line-height: 1.7; max-width: 880px; text-align: start">رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.</p>
 <div class="g3" style="gap: 36px 48px">
 %s</div>
 <a href="%s" style="align-self: center; font-weight: 700; font-size: 17px; border-bottom: 2px solid #8DC2B8; padding: 10px 2px">تعرّف على رواسخ</a>
@@ -420,7 +420,7 @@ def home():
     b += '''<section id="request" class="wrap gap">
 <div class="in g2" style="background: #A7D0CA; border-radius: 32px; box-sizing: border-box; padding: clamp(24px,5vw,68px); gap: 32px clamp(32px,5vw,68px); align-items: start">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 class="serif h2" style="text-align: start">اطلب تقييم عقارك</h2>
+<h2 class="serif h2">اطلب تقييم عقارك</h2>
 <p style="margin: 0; font-size: 19px; max-width: 460px">أرسل بيانات العقار، ونتواصل معك خلال [المدة] وقت الدوام بعرض السعر ومدة التنفيذ.</p>
 <p style="margin: 0; font-size: 15px">%s</p>
 <p style="margin: 0; font-size: 15px">%s</p>
@@ -451,18 +451,19 @@ def services():
 </div>
 ''' % (' onDark' if onDark else '', bg, 'color: #F6F8F7; ' if onDark else '', icon, title, col, lead, pills, REQ, btn)
     item = lambda t, d: '<div style="padding: 20px 0; border-top: 1px solid #D9DDDB"><h3 class="h3">%s</h3><p class="txt" style="margin-top: 4px">%s</p></div>\n' % (t, d)
-    b = band(SERV, REQ, 'خدمات التقييم العقاري', 'نقيّم العقارات السكنية والتجارية والأراضي، لأغراض البيع والشراء والتمويل وقسمة التركات والقوائم المالية.')
+    b = band(SERV, REQ, 'خدمات التقييم والدراسات العقارية', 'تقييم عقاري وصناعي، ودراسات واستشارات عقارية. اختر الخدمة الأقرب لحاجتك واطلب عرض السعر.')
     b += '''<section id="types" class="wrap gap">
 <div class="in stack">
 %s<div style="display: flex; flex-direction: column; gap: 20px">
-%s%s%s</div>
+%s%s%s%s</div>
 </div>
 </section>
 
-''' % (head('بحسب نوع العقار'),
-       row(IC_HOME % '#8DC2B8', 'العقارات السكنية', 'نعاين العقار من الداخل والخارج، ونقارنه بعقارات مشابهة بيعت أو عُرضت في الحي نفسه.', ['فيلا', 'دوبلكس', 'شقة', 'دور', 'عمارة سكنية'], '#271A34', True),
-       row(IC_COM % '#271A34', 'العقارات التجارية', 'العقار التجاري يُقيَّم غالبًا بحسب دخله. ندرس عقود الإيجار ونسب الإشغال مع أسعار السوق المحيط.', ['محل', 'معرض', 'مكتب', 'مجمع تجاري', 'مستودع'], '#A7D0CA'),
-       row(IC_LAND % '#271A34', 'الأراضي', 'قيمة الأرض تتبع موقعها وشوارعها واستخدامها النظامي. نراجع نظام البناء المسموح ونقارنها بصفقات قريبة.', ['أرض سكنية', 'أرض تجارية', 'أرض خام'], '#FFFFFF'))
+''' % (head('خدماتنا'),
+       row(IC_HOME % '#8DC2B8', 'التقييم العقاري', 'نعاين العقار ونقارنه بعقارات مشابهة في الحي نفسه. والعقار المؤجَّر ندرس عقوده ودخله، والأرض نراجع نظام البناء المسموح فيها.', ['فيلا', 'شقة', 'عمارة', 'محل', 'مكتب', 'مجمع تجاري', 'أرض'], '#271A34', True),
+       row(IC_COM % '#271A34', 'التقييم الصناعي', 'نقيّم العقار الصناعي بأرضه ومبانيه، مع مراعاة موقعه من الطرق والخدمات واستخدامه المرخَّص.', ['مصنع', 'مستودع', 'ورشة', 'أرض صناعية'], '#A7D0CA'),
+       row(IC_LAND % '#271A34', 'الدراسات العقارية', 'قبل أن تبني أو تشتري أرضًا، ندرس لك السوق المحيط والطلب المتوقع، ونبيّن أي استخدام يعطي الأرض أعلى قيمة.', ['دراسة سوق', 'دراسة جدوى', 'أعلى وأفضل استخدام'], '#FFFFFF'),
+       row(IC_HOME % '#271A34', 'الاستشارات العقارية', 'تعرض علينا القرار الذي أمامك، ونعطيك رأيًا مهنيًا مكتوبًا مبنيًا على أرقام السوق.', ['بيع أو شراء', 'تطوير', 'إدارة محفظة عقارية'], '#CBE5E2'))
 
     b += '''<section id="purposes" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack">
@@ -497,7 +498,7 @@ def about():
     b = band(ABOUT, REQ, 'من نحن', 'رواسخ علامة متخصصة في التقييم العقاري، تعتمد على الدقة والخبرة والموثوقية لتقدّم قيمة واضحة وقرارات مبنية على أسس موضوعية.')
     b += '''<section class="wrap gap">
 <div class="in" style="display: flex; justify-content: center">
-<p class="serif" style="margin: 0; font-size: clamp(21px,2.3vw,31px); line-height: 1.8; max-width: 900px; text-align: center">أغلب من يطلب تقييمًا يقف أمام قرار كبير: بيع أو شراء أو تمويل أو قسمة بين ورثة. دورنا أن نعطيه قيمة مبنية على معاينة وبيانات سوق، ونشرح له كيف وصلنا إليها.</p>
+<p class="serif" style="margin: 0; font-size: clamp(21px,2.3vw,31px); line-height: 1.8; max-width: 900px; text-align: start">أغلب من يطلب تقييمًا يقف أمام قرار كبير: بيع أو شراء أو تمويل أو قسمة بين ورثة. دورنا أن نعطيه قيمة مبنية على معاينة وبيانات سوق، ونشرح له كيف وصلنا إليها.</p>
 </div>
 </section>
 
