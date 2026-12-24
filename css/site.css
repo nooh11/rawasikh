@@ -136,7 +136,7 @@ details[open] .pm{transform:rotate(45deg)}
 .mbar{display:none}
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.g3,.g2,.split,.split7,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{max-width:none}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
-.nav,.hcta{display:none!important}.mnav{display:block}
+.nav,.hcta,.dup{display:none!important}.mnav{display:block}
 .mbar{display:block;transition:transform .3s;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}.mbar.off{transform:translateY(110%);visibility:hidden}
 .foot{padding-bottom:104px!important}}

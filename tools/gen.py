@@ -150,7 +150,7 @@ details[open] .pm{transform:rotate(45deg)}
 .mbar{display:none}
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.g3,.g2,.split,.split7,.svc{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.hero-txt{max-width:none}.s7,.s5{grid-column:1/-1}.cell{min-height:200px}
-.nav,.hcta{display:none!important}.mnav{display:block}
+.nav,.hcta,.dup{display:none!important}.mnav{display:block}
 .mbar{display:block;transition:transform .3s;position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;box-shadow:0 -8px 24px rgba(39,26,52,.12)}
 .root:has(form :focus) .mbar{display:none}.mbar.off{transform:translateY(110%);visibility:hidden}
 .foot{padding-bottom:104px!important}}
@@ -167,7 +167,6 @@ details[open] .pm{transform:rotate(45deg)}
 
 NAV = [(HOME, 'الرئيسية'), (SERV, 'خدماتنا'), (ABOUT, 'من نحن'), (REQ, 'تواصل معنا')]
 SLANT = '<svg aria-hidden="true" width="200" height="18" viewBox="0 0 220 20"><polygon points="0,17 218,0 214,7 14,20" fill="#8DC2B8"></polygon></svg>'
-DIAMOND = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="4" width="14" height="14" rx="2" fill="#8DC2B8" transform="rotate(45 11 11)"></rect></svg>'
 PLUS = '<svg class="pm" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#271A34" stroke-width="2" fill="none"></path></svg>'
 # animated icons, 48 x 48; .m is the mint line, a-* names the motion in the stylesheet
 def ico(inner):
@@ -404,7 +403,6 @@ def home():
     cell = 'box-sizing: border-box; border-radius: 24px; padding: clamp(28px,3vw,44px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px'
     ct = lambda t, d, c: '<span style="display: flex; flex-direction: column; gap: 8px"><span class="serif" style="font-size: clamp(22px,2.2vw,30px); line-height: 1.4">%s</span><span style="font-size: 17px; color: %s; max-width: 440px">%s</span></span>' % (t, c, d)
     step = lambda n, ic, t, d: '<li style="--n: %d">%s%s<div class="tx"><h3 class="h3">%s</h3><p class="txt">%s</p></div></li>\n' % (n, ic, '<span class="ln" aria-hidden="true"><b></b></span>' if n < 3 else '', t, d)
-    promise = lambda t: '<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px"><span style="flex: none; margin-top: 4px">%s</span><span>%s</span></li>\n' % (DIAMOND, t)
     slot = '<div data-picture-slot="contain" style="flex: none; width: clamp(150px,15vw,200px); height: 104px; background: #FFFFFF; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A354C">شعار شريك</div>\n'
     b = '<div class="hw" style="background: %s">\n%s' % (GRAD, header(HOME, '#request'))
     b += '''<section id="top" class="wrap onDark">
@@ -453,21 +451,12 @@ def home():
 <div class="in stack">
 %s<ol class="steps" data-live>
 %s</ol>
-<div class="split" style="background: #FFFFFF; border-radius: 24px; box-sizing: border-box; padding: clamp(26px,3.4vw,48px); align-items: center">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<h3 class="serif" style="margin: 0; font-size: clamp(22px,2.2vw,30px); line-height: 1.4">ما نلتزم به</h3>
-<p class="txt">تعرفه قبل أن تدفع أي مبلغ.</p>
-</div>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
-%s</ul>
-</div>
-<a class="btn" href="#request" style="align-self: flex-start; background: #271A34; color: #F6F8F7; padding: 17px 38px; border-radius: 999px; font-weight: 700; font-size: 17px">اطلب عرض السعر</a>
+<a class="btn dup" href="#request" style="align-self: flex-start; background: #271A34; color: #F6F8F7; padding: 17px 38px; border-radius: 999px; font-weight: 700; font-size: 17px">اطلب عرض السعر</a>
 </div>
 </section>
 
 ''' % (head('خطوات التقييم', 'من طلبك إلى استلام التقرير.'),
-       step(0, IC_SEND, 'ترسل الطلب', 'بيانات العقار والغرض من التقييم.') + step(1, IC_OFFER, 'تستلم عرض السعر', 'نراجع المستندات ونحدّد السعر والمدة.') + step(2, IC_LOOK, 'نعاين ونحلّل', 'معاينة العقار وتحليل بيانات السوق المحيط.') + step(3, IC_DONE, 'تستلم التقرير', 'تقرير مكتوب يوضّح القيمة وأساسها.'),
-       promise('السعر والمدة مكتوبان في العرض قبل أن نبدأ.') + promise('السعر في العرض شامل ضريبة القيمة المضافة.') + promise('مستنداتك تُستخدم للتقييم فقط.') + promise('التقييم رأي مستقل، لا يتأثر بالقيمة التي يتمناها أي طرف.'))
+       step(0, IC_SEND, 'ترسل الطلب', 'بيانات العقار والغرض من التقييم.') + step(1, IC_OFFER, 'تستلم عرض السعر', 'نراجع المستندات ونحدّد السعر والمدة.') + step(2, IC_LOOK, 'نعاين ونحلّل', 'معاينة العقار وتحليل بيانات السوق المحيط.') + step(3, IC_DONE, 'تستلم التقرير', 'تقرير مكتوب يوضّح القيمة وأساسها.'))
 
     b += '''<section id="about" class="wrap gap" style="background: #FFFFFF">
 <div class="in stack" style="gap: clamp(44px,5.4vw,76px)">
